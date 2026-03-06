@@ -1,9 +1,0 @@
-{
-  "use-waypoint": "@waypointjs/core",
-  "use-waypoint-initializer": "@waypointjs/react",
-  "use-step-waypoint": "@waypointjs/next",
-  "use-waypoint-store": "@waypointjs/builder",
-  "url-template-engine": {
-    "display": "hidden"
-  }
-}

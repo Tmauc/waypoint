@@ -2,5 +2,12 @@
   "core": "@waypointjs/core",
   "react": "@waypointjs/react",
   "next": "@waypointjs/next",
-  "builder": "@waypointjs/builder"
+  "builder": "@waypointjs/builder",
+  "use-waypoint": "useWaypoint",
+  "use-waypoint-initializer": "useWaypointInitializer",
+  "use-step-waypoint": "useWaypointStep",
+  "use-waypoint-store": "useWaypointStore",
+  "url-template-engine": {
+    "display": "hidden"
+  }
 }
