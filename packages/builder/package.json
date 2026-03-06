@@ -48,5 +48,12 @@
   },
   "peerDependencies": {
     "react": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/waypointjs/waypoint"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   }
 }
