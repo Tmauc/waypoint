@@ -1,7 +1,7 @@
 {
-  "name": "@waypoint/next",
+  "name": "@waypointjs/next",
   "version": "0.1.0",
-  "description": "Next.js integration for @waypoint/react",
+  "description": "Next.js integration for @waypointjs/react",
   "keywords": ["navigation", "journey", "wizard", "next.js"],
   "license": "MIT",
   "type": "module",
@@ -23,8 +23,8 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
-    "@waypoint/core": "workspace:*",
-    "@waypoint/react": "workspace:*",
+    "@waypointjs/core": "workspace:*",
+    "@waypointjs/react": "workspace:*",
     "react-hook-form": "^7.53.2",
     "zustand": "^4.5.2"
   },

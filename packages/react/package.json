@@ -1,5 +1,5 @@
 {
-  "name": "@waypoint/react",
+  "name": "@waypointjs/react",
   "version": "0.1.0",
   "description": "React hooks for waypoint journey navigation",
   "keywords": [
@@ -30,7 +30,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@waypoint/core": "workspace:*",
+    "@waypointjs/core": "workspace:*",
     "zustand": "^4.5.2"
   },
   "devDependencies": {
