@@ -1,12 +1,11 @@
-"use client";
+import { projectSchema } from "../schema";
+import ProjectStepPage from "./client";
 
-import { StepRenderer } from "../../_components/StepRenderer";
+// Static export: one page per step of the schema.
+export const dynamicParams = false;
+export const generateStaticParams = () =>
+  projectSchema.steps.map((step) => ({ step: step.url.split("/").slice(3) }));
 
-export default function ProjectStepPage() {
-  return (
-    <StepRenderer
-      journeyName="Création de projet"
-      journeyHref="/journeys/project/informations"
-    />
-  );
+export default function Page() {
+  return <ProjectStepPage />;
 }

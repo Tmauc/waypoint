@@ -13,3 +13,6 @@ playwright-report/
 .claude/*
 !.claude/skills/
 CLAUDE.md
+
+# Cloudflare
+.wrangler/

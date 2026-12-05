@@ -15,7 +15,7 @@
 
 *Versioned schema · Conditional steps & fields · Zod validation · No-code builder · Resume support*
 
-[Documentation](https://waypoint-docs.vercel.app) · [Getting Started](https://waypoint-docs.vercel.app/getting-started) · [API Reference](https://waypoint-docs.vercel.app/api/use-waypoint)
+[Documentation](https://pkg-waypoint-docs.tmauc.workers.dev) · [Getting Started](https://pkg-waypoint-docs.tmauc.workers.dev/getting-started) · [API Reference](https://pkg-waypoint-docs.tmauc.workers.dev/api-reference/react) · [Demo](https://pkg-waypoint-demo.tmauc.workers.dev)
 
 </div>
 

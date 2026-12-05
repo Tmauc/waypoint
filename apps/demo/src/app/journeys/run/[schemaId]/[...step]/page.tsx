@@ -1,18 +1,13 @@
-"use client";
-
-import { useParams } from "next/navigation";
-import { StepRenderer } from "../../../_components/StepRenderer";
 import { EXAMPLES } from "../../../../builder/examples";
+import RunStepPage from "./client";
 
-export default function RunStepPage() {
-  const params = useParams();
-  const schemaId = params.schemaId as string;
-  const example = EXAMPLES.find((e) => e.id === schemaId);
-
-  return (
-    <StepRenderer
-      journeyName={example?.label ?? "Journey"}
-      journeyHref={`/journeys/run/${schemaId}/${example?.schema.steps[0]?.id ?? ""}`}
-    />
+// Static export: one page per step of each example schema (URLs rewritten by the layout).
+export const dynamicParams = false;
+export const generateStaticParams = () =>
+  EXAMPLES.flatMap((example) =>
+    example.schema.steps.map((step) => ({ schemaId: example.id, step: [step.id] })),
   );
+
+export default function Page() {
+  return <RunStepPage />;
 }

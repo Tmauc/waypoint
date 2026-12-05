@@ -5,13 +5,7 @@ const withNextra = require("nextra")({
 
 module.exports = withNextra({
   transpilePackages: ["three", "@react-three/fiber", "@react-three/drei"],
-  async redirects() {
-    return [
-      {
-        source: "/api/url-template-engine",
-        destination: "/api/use-waypoint",
-        permanent: true,
-      },
-    ];
-  },
+  // Static export: served as plain assets by Cloudflare Workers (redirects live in public/_redirects).
+  output: "export",
+  images: { unoptimized: true },
 });

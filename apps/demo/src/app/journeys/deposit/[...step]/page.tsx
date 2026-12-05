@@ -1,12 +1,11 @@
-"use client";
+import { depositSchema } from "../schema";
+import DepositStepPage from "./client";
 
-import { StepRenderer } from "../../_components/StepRenderer";
+// Static export: one page per step of the schema.
+export const dynamicParams = false;
+export const generateStaticParams = () =>
+  depositSchema.steps.map((step) => ({ step: step.url.split("/").slice(3) }));
 
-export default function DepositStepPage() {
-  return (
-    <StepRenderer
-      journeyName="Versement"
-      journeyHref="/journeys/deposit/compte"
-    />
-  );
+export default function Page() {
+  return <DepositStepPage />;
 }
