@@ -77,6 +77,7 @@ function ExamplesSection() {
       <div style={styles.bar}>
         <span style={styles.barLabel}>Examples</span>
         <select
+          aria-label="Examples"
           defaultValue=""
           onChange={(e) => handleSelect(e.target.value, e.target)}
           style={{ ...styles.selectEl, borderColor: "rgba(99,102,241,0.4)", color: "#a5b4fc", flex: 1, minWidth: 0 }}
@@ -101,6 +102,7 @@ function ExamplesSection() {
         {EXAMPLE_CATEGORIES.map((cat) => (
           <select
             key={cat.id}
+            aria-label={cat.label}
             defaultValue=""
             onChange={(e) => handleSelect(e.target.value, e.target)}
             style={{ ...styles.selectEl, borderColor: `${cat.color}40`, color: cat.color }}

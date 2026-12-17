@@ -38,12 +38,16 @@ function Field({
 }) {
   const { id, type, label, placeholder, options } = field.definition;
   const style = error ? inputError : inputBase;
+  const labelId = `${id}-label`;
+  const errorId = `${id}-error`;
+  const groupErrorProps = error ? { "aria-describedby": errorId } : {};
+  const errorProps = error ? { "aria-invalid": true, ...groupErrorProps } : {};
 
   if (type === "select") {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         <label htmlFor={id} style={{ fontSize: 12, fontWeight: 500, color: "rgba(255,255,255,0.55)" }}>{label}</label>
-        <select id={id} {...register(id)} style={{ ...style, colorScheme: "dark" }}>
+        <select id={id} {...register(id)} {...errorProps} style={{ ...style, colorScheme: "dark" }}>
           <option value="">— Select —</option>
           {options?.map((o) => (
             <option key={String(o.value)} value={String(o.value)}>
@@ -51,41 +55,41 @@ function Field({
             </option>
           ))}
         </select>
-        {error && <p style={{ fontSize: 11, color: "#f87171", margin: 0 }}>{error}</p>}
+        {error && <p id={errorId} style={{ fontSize: 11, color: "#f87171", margin: 0 }}>{error}</p>}
       </div>
     );
   }
 
   if (type === "radio") {
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-        <label style={{ fontSize: 12, fontWeight: 500, color: "rgba(255,255,255,0.55)" }}>{label}</label>
+      <div role="radiogroup" aria-labelledby={labelId} {...groupErrorProps} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+        <span id={labelId} style={{ fontSize: 12, fontWeight: 500, color: "rgba(255,255,255,0.55)" }}>{label}</span>
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {options?.map((o) => (
             <label key={String(o.value)} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "rgba(255,255,255,0.7)", cursor: "pointer" }}>
-              <input type="radio" value={String(o.value)} {...register(id)} style={{ accentColor: "#a78bfa" }} />
+              <input type="radio" value={String(o.value)} {...register(id)} {...errorProps} style={{ accentColor: "#a78bfa" }} />
               {o.label}
             </label>
           ))}
         </div>
-        {error && <p style={{ fontSize: 11, color: "#f87171", margin: 0 }}>{error}</p>}
+        {error && <p id={errorId} style={{ fontSize: 11, color: "#f87171", margin: 0 }}>{error}</p>}
       </div>
     );
   }
 
   if (type === "multiselect") {
     return (
-      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-        <label style={{ fontSize: 12, fontWeight: 500, color: "rgba(255,255,255,0.55)" }}>{label}</label>
+      <div role="group" aria-labelledby={labelId} {...groupErrorProps} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+        <span id={labelId} style={{ fontSize: 12, fontWeight: 500, color: "rgba(255,255,255,0.55)" }}>{label}</span>
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           {options?.map((o) => (
             <label key={String(o.value)} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "rgba(255,255,255,0.7)", cursor: "pointer" }}>
-              <input type="checkbox" value={String(o.value)} {...register(id)} style={{ width: 16, height: 16, accentColor: "#a78bfa", cursor: "pointer" }} />
+              <input type="checkbox" value={String(o.value)} {...register(id)} {...errorProps} style={{ width: 16, height: 16, accentColor: "#a78bfa", cursor: "pointer" }} />
               {o.label}
             </label>
           ))}
         </div>
-        {error && <p style={{ fontSize: 11, color: "#f87171", margin: 0 }}>{error}</p>}
+        {error && <p id={errorId} style={{ fontSize: 11, color: "#f87171", margin: 0 }}>{error}</p>}
       </div>
     );
   }
@@ -97,12 +101,13 @@ function Field({
           id={id}
           type="checkbox"
           {...register(id)}
+          {...errorProps}
           style={{ width: 16, height: 16, accentColor: "#a78bfa", cursor: "pointer" }}
         />
         <label htmlFor={id} style={{ fontSize: 13, color: "rgba(255,255,255,0.7)", cursor: "pointer" }}>
           {label}
         </label>
-        {error && <p style={{ fontSize: 11, color: "#f87171", margin: 0, marginLeft: 8 }}>{error}</p>}
+        {error && <p id={errorId} style={{ fontSize: 11, color: "#f87171", margin: 0, marginLeft: 8 }}>{error}</p>}
       </div>
     );
   }
@@ -110,14 +115,16 @@ function Field({
   if (type === "textarea") {
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-        <label style={{ fontSize: 12, fontWeight: 500, color: "rgba(255,255,255,0.55)" }}>{label}</label>
+        <label htmlFor={id} style={{ fontSize: 12, fontWeight: 500, color: "rgba(255,255,255,0.55)" }}>{label}</label>
         <textarea
+          id={id}
           {...register(id)}
+          {...errorProps}
           placeholder={placeholder}
           rows={3}
           style={{ ...style, resize: "none" }}
         />
-        {error && <p style={{ fontSize: 11, color: "#f87171", margin: 0 }}>{error}</p>}
+        {error && <p id={errorId} style={{ fontSize: 11, color: "#f87171", margin: 0 }}>{error}</p>}
       </div>
     );
   }
@@ -140,9 +147,10 @@ function Field({
         type={htmlType}
         placeholder={placeholder}
         {...register(id)}
+        {...errorProps}
         style={style}
       />
-      {error && <p style={{ fontSize: 11, color: "#f87171", margin: 0 }}>{error}</p>}
+      {error && <p id={errorId} style={{ fontSize: 11, color: "#f87171", margin: 0 }}>{error}</p>}
     </div>
   );
 }

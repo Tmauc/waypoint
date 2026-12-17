@@ -372,3 +372,51 @@ test.describe("Deep-link redirect", () => {
     await expect(page.getByRole("heading", { name: "Deposit details" })).toBeVisible();
   });
 });
+
+// ---------------------------------------------------------------------------
+// 6. Accessibility of the step form
+// ---------------------------------------------------------------------------
+
+test.describe("Step form accessibility", () => {
+  test("labels name their control, groups included", async ({ page }) => {
+    await goto(page, "/journeys/run/saas-onboarding/workspace");
+    await page.getByRole("textbox", { name: "Workspace name", exact: true }).fill("Acme");
+    await page.getByRole("combobox", { name: "Account type", exact: true }).selectOption("team");
+    await clickContinue(page);
+
+    await page.getByRole("textbox", { name: "Invite emails", exact: true }).fill("alice@example.com");
+    const roles = page.getByRole("radiogroup", { name: "Default role for invites", exact: true });
+    await expect(roles.getByRole("radio")).toHaveCount(3);
+    await roles.getByRole("radio", { name: "Editor", exact: true }).check();
+    await clickContinue(page);
+
+    const integrations = page.getByRole("group", { name: "Connect integrations", exact: true });
+    await expect(integrations.getByRole("checkbox")).toHaveCount(4);
+    await expect(page.getByRole("checkbox", { name: "Send me product updates", exact: true })).toBeVisible();
+  });
+
+  test("validation errors describe their field", async ({ page }) => {
+    await goto(page, "/journeys/run/saas-onboarding/workspace");
+    const name = page.getByRole("textbox", { name: "Workspace name" });
+    const type = page.getByRole("combobox", { name: "Account type" });
+    await expect(name).toHaveAccessibleDescription("");
+    await name.fill("Ac");
+    await clickContinue(page);
+    await expect(name).toHaveAccessibleDescription("At least 3 characters");
+    await expect(name).toHaveAttribute("aria-invalid", "true");
+    await expect(type).toHaveAccessibleDescription("Required");
+
+    await name.fill("Acme");
+    await type.selectOption("team");
+    await clickContinue(page);
+    const emails = page.getByRole("textbox", { name: "Invite emails" });
+    await expect(emails).toBeVisible();
+    await clickContinue(page);
+    await expect(emails).toHaveAccessibleDescription("Add at least one email");
+    // The group is described by the message it displays
+    const roles = page.getByRole("radiogroup", { name: "Default role for invites" });
+    const message = await roles.getByRole("paragraph").innerText();
+    expect(message).not.toBe("");
+    await expect(roles).toHaveAccessibleDescription(message);
+  });
+});

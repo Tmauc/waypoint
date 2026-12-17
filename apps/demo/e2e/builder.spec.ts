@@ -9,30 +9,19 @@ async function gotoBuilder(page: Page) {
   await expect(page.getByText("Steps (0)")).toBeVisible();
 }
 
-const EXAMPLES = [
-  "User Onboarding",
-  "SaaS Product Onboarding",
-  "Insurance Quote",
-  "Loan Application",
-  "Investment Risk Profile",
-  "E-commerce Checkout",
-  "Product Return",
-  "Patient Intake Form",
-  "Employee Onboarding",
-  "Time-off Request",
-  "Contract Signing",
-];
+const EXAMPLES_BY_CATEGORY = {
+  Onboarding: ["User Onboarding", "SaaS Product Onboarding"],
+  Finance: ["Insurance Quote", "Loan Application", "Investment Risk Profile"],
+  "E-commerce": ["E-commerce Checkout", "Product Return"],
+  Healthcare: ["Patient Intake Form"],
+  "HR / Internal": ["Employee Onboarding", "Time-off Request"],
+  Legal: ["Contract Signing"],
+};
 
-/** The example select (one per category) that offers the given example */
-function exampleSelect(page: Page, name: string) {
-  return page
-    .getByRole("combobox")
-    .filter({ has: page.getByRole("option", { name, exact: true }) });
-}
-
-/** Load an example schema from the examples bar */
+/** Load an example schema from the select of its category */
 async function loadExample(page: Page, name: string) {
-  await exampleSelect(page, name).selectOption({ label: name });
+  const [category] = Object.entries(EXAMPLES_BY_CATEGORY).find(([, names]) => names.includes(name))!;
+  await page.getByRole("combobox", { name: category, exact: true }).selectOption({ label: name });
   await expect(page.getByPlaceholder("Journey name")).toHaveValue(name);
 }
 
@@ -95,11 +84,24 @@ test.describe("Initial state", () => {
 
   test("examples bar is visible with every example", async ({ page }) => {
     await gotoBuilder(page);
-    for (const name of EXAMPLES) {
-      await expect(exampleSelect(page, name)).toBeVisible();
+    for (const [category, names] of Object.entries(EXAMPLES_BY_CATEGORY)) {
+      const select = page.getByRole("combobox", { name: category, exact: true });
+      await expect(select).toBeVisible();
+      // Category placeholders are disabled options
+      await expect(select.getByRole("option", { disabled: false })).toHaveText(names);
     }
-    // Category placeholders are disabled options
-    await expect(page.getByRole("option", { disabled: false })).toHaveText(EXAMPLES);
+    await expect(page.getByRole("option", { disabled: false })).toHaveText(
+      Object.values(EXAMPLES_BY_CATEGORY).flat()
+    );
+  });
+
+  test("on mobile, a single named select offers every example", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await gotoBuilder(page);
+    const select = page.getByRole("combobox", { name: "Examples", exact: true });
+    await expect(select.getByRole("option", { disabled: false })).toHaveText(
+      Object.values(EXAMPLES_BY_CATEGORY).flat()
+    );
   });
 });
 
