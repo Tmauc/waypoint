@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { EXAMPLES } from "../src/app/builder/examples";
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -419,4 +420,112 @@ test.describe("Step form accessibility", () => {
     expect(message).not.toBe("");
     await expect(roles).toHaveAccessibleDescription(message);
   });
+});
+
+// ---------------------------------------------------------------------------
+// 7. Example journeys
+// ---------------------------------------------------------------------------
+
+type Answer = (page: Page) => Promise<unknown>;
+
+const fill = (label: string, value: string): Answer => (page) =>
+  page.getByRole("main").getByLabel(label, { exact: true }).fill(value);
+const select = (name: string, option: string): Answer => (page) =>
+  page.getByRole("combobox", { name, exact: true }).selectOption({ label: option });
+const choose = (name: string, option: string): Answer => (page) =>
+  page.getByRole("radiogroup", { name, exact: true }).getByRole("radio", { name: option, exact: true }).check();
+const tick = (name: string, option: string): Answer => (page) =>
+  page.getByRole("group", { name, exact: true }).getByRole("checkbox", { name: option, exact: true }).check();
+const check = (name: string): Answer => (page) =>
+  page.getByRole("checkbox", { name, exact: true }).check();
+
+/** Every example journey: the steps met on the way, by title, with the answers given */
+const EXAMPLE_JOURNEYS: Record<string, [title: string, answers: Answer[]][]> = {
+  "User Onboarding": [
+    ["Account", [fill("Email address", "jane@example.com"), fill("Password", "correct-horse")]],
+    ["Profile", [fill("First name", "Jane"), fill("Last name", "Smith")]],
+    ["Preferences", [select("Language", "English"), check("Subscribe to newsletter")]],
+  ],
+  "SaaS Product Onboarding": [
+    ["Workspace", [fill("Workspace name", "Acme"), select("Account type", "Team (2-20)")]],
+    ["Invite Team", [fill("Invite emails", "alice@example.com"), choose("Default role for invites", "Editor")]],
+    ["Preferences", [choose("Select a plan", "Pro - 12/month"), tick("Connect integrations", "GitHub")]],
+  ],
+  "Insurance Quote": [
+    ["About you", [fill("Your age", "64"), choose("Are you a smoker?", "Yes"), fill("Occupation", "Teacher")]],
+    ["Health", [tick("Pre-existing conditions", "None"), fill("How many cigarettes per day?", "5")]],
+    ["Senior options", [choose("Retirement status", "Still working"), fill("Number of dependents", "1")]],
+    ["Coverage", [select("Plan", "Standard"), fill("Start date", "2030-01-15")]],
+  ],
+  "Loan Application": [
+    ["Identity", [fill("First name", "Jane"), fill("Last name", "Smith"), fill("Date of birth", "1988-04-12"), select("Nationality", "French")]],
+    ["Income", [select("Employment status", "Employed (permanent)"), fill("Monthly net income", "4200")]],
+    ["Property", [select("Property type", "Apartment"), fill("Estimated value", "280000"), fill("Property address", "12 Main Street")]],
+    ["Loan details", [fill("Requested amount", "220000"), select("Duration", "120 months"), select("Purpose", "Home purchase")]],
+    ["Review & Submit", [check("I accept the terms and conditions"), fill("Electronic signature (full name)", "Jane Smith")]],
+  ],
+  "Investment Risk Profile": [
+    ["Your Profile", [fill("Your age", "38"), fill("Annual income", "60000"), fill("Current savings", "25000")]],
+    ["Investment Goals", [choose("Primary objective", "Retirement"), fill("Investment horizon (years)", "20"), fill("Monthly contribution", "400")]],
+    ["Risk Tolerance", [choose("Risk appetite", "Moderate - balanced growth"), select("Max acceptable annual loss", "15%"), select("Investment experience", "2-5 years")]],
+  ],
+  "E-commerce Checkout": [
+    ["Shipping address", [fill("Full name", "Jane Smith"), fill("Street address", "12 Main Street"), fill("City", "London"), fill("Postal code", "SW1A 1AA"), select("Country", "UK")]],
+    ["Billing", [check("Same as shipping address")]],
+    ["Payment", [choose("Payment method", "PayPal")]],
+    ["Confirmation", [check("I accept the terms and conditions")]],
+  ],
+  "Product Return": [
+    ["Order Details", [fill("Order number", "ORD-20417"), fill("Item name", "Desk lamp"), fill("Quantity to return", "1")]],
+    ["Return Reason", [select("Reason for return", "No longer needed")]],
+    ["Refund Method", [choose("How would you like your refund?", "Store credit")]],
+  ],
+  "Patient Intake Form": [
+    ["Personal Info", [fill("First name", "Jane"), fill("Last name", "Smith"), fill("Date of birth", "1988-04-12"), select("Gender", "Prefer not to say"), fill("Phone", "+44 20 7946 0000"), fill("Email", "jane@example.com")]],
+    ["Medical History", [select("Blood type", "O+"), tick("Known allergies", "Pollen"), tick("Pre-existing conditions", "None")]],
+    ["Insurance", [fill("Insurance provider", "HealthCo"), fill("Member number", "M-1042"), fill("Emergency contact name", "John Smith"), fill("Emergency contact phone", "+44 20 7946 0001")]],
+  ],
+  "Employee Onboarding": [
+    ["Personal Info", [fill("First name", "Jane"), fill("Last name", "Smith"), fill("Date of birth", "1988-04-12"), fill("Personal phone", "+44 20 7946 0000"), fill("Home address", "12 Main Street"), fill("IBAN (for payroll)", "FR7630006000011234567890189")]],
+    ["Job Details", [fill("Start date", "2030-01-15"), select("Department", "Engineering"), fill("Job title", "Developer"), select("Primary office", "London")]],
+    ["Equipment", [tick("Equipment requested", "Laptop (Mac)"), tick("Equipment requested", "Headset")]],
+    ["Emergency Contact", [fill("Emergency contact name", "John Smith"), fill("Emergency contact phone", "+44 20 7946 0001"), select("Relationship", "Sibling")]],
+  ],
+  "Time-off Request": [
+    ["Leave Type", [choose("Type of leave", "Paid vacation")]],
+    ["Dates", [fill("Start date", "2030-07-01"), fill("End date", "2030-07-12")]],
+    ["Approval", [fill("Manager email", "manager@example.com")]],
+  ],
+  "Contract Signing": [
+    ["Review Terms", [check("I have read and understood the contract"), choose("Amendments", "I accept the terms as-is")]],
+    ["Identity Verification", [fill("Full legal name", "Jane Smith"), fill("Date of birth", "1988-04-12"), choose("ID document type", "Passport"), fill("ID number", "X1234567")]],
+    ["Sign", [fill("Type your full name as signature", "Jane Smith"), fill("Date of signature", "2030-01-15"), check("I consent to electronic signing")]],
+  ],
+};
+
+test.describe("Example journeys", () => {
+  test("every example is covered and gives its external variables a value of the declared type", () => {
+    expect(Object.keys(EXAMPLE_JOURNEYS)).toEqual(EXAMPLES.map((example) => example.label));
+    for (const { label, schema, externalVars = {} } of EXAMPLES) {
+      const declared = (schema.externalVariables ?? []).map(({ id, type }) => [id, type]);
+      const provided = Object.entries(externalVars).map(([id, value]) => [id, typeof value]);
+      expect(provided, label).toEqual(declared);
+    }
+  });
+
+  for (const [name, steps] of Object.entries(EXAMPLE_JOURNEYS)) {
+    test(`${name} — starts, completes and is marked completed`, async ({ page }) => {
+      await goto(page, "/journeys");
+      await journeyCard(page, name).getByRole("link", { name: /Start/ }).click();
+      for (const [index, [title, answers]] of steps.entries()) {
+        await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+        for (const answer of answers) await answer(page);
+        if (index === steps.length - 1) await clickFinish(page);
+        // Contract Signing reads "Finish" on its first step: the next ones only appear once it is submitted
+        else await page.getByRole("button", { name: /Continue|Finish/ }).click();
+      }
+      await expect(page).toHaveURL(/\/journeys\?completed=/);
+      await expect(journeyCard(page, name).getByText("Completed", { exact: true })).toBeVisible();
+    });
+  }
 });

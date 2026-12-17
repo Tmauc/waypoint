@@ -601,6 +601,8 @@ export interface ExampleEntry {
   description: string;
   color: string;
   schema: WaypointSchema;
+  /** Sample values of the schema's external variables, normally injected by the host app */
+  externalVars?: Record<string, unknown>;
 }
 
 export interface ExampleCategory {
@@ -628,9 +630,9 @@ export const EXAMPLE_CATEGORIES: ExampleCategory[] = [
     icon: "$",
     color: "#f59e0b",
     examples: [
-      { id: "insurance", label: "Insurance Quote", description: "Age-based conditional step, smoker sub-field, external var", color: "#f59e0b", schema: insuranceSchema },
-      { id: "loan", label: "Loan Application", description: "Complex deps, mortgage step via external var, 5 steps", color: "#eab308", schema: loanSchema },
-      { id: "investment", label: "Investment Risk Profile", description: "Radio fields, conditional leverage, risk assessment", color: "#d97706", schema: investmentSchema },
+      { id: "insurance", label: "Insurance Quote", description: "Age-based conditional step, smoker sub-field, external var", color: "#f59e0b", schema: insuranceSchema, externalVars: { customerId: "CUS-48213" } },
+      { id: "loan", label: "Loan Application", description: "Complex deps, mortgage step via external var, 5 steps", color: "#eab308", schema: loanSchema, externalVars: { loanType: "mortgage", applicantId: "APP-2026-0731" } },
+      { id: "investment", label: "Investment Risk Profile", description: "Radio fields, conditional leverage, risk assessment", color: "#d97706", schema: investmentSchema, externalVars: { clientId: "CLI-90417" } },
     ],
   },
   {
@@ -640,7 +642,7 @@ export const EXAMPLE_CATEGORIES: ExampleCategory[] = [
     color: "#ec4899",
     examples: [
       { id: "checkout", label: "E-commerce Checkout", description: "Linear flow, conditional card fields, same-as-shipping", color: "#ec4899", schema: checkoutSchema },
-      { id: "product-return", label: "Product Return", description: "Conditional defect details, exchange field, external var", color: "#f472b6", schema: productReturnSchema },
+      { id: "product-return", label: "Product Return", description: "Conditional defect details, exchange field, external var", color: "#f472b6", schema: productReturnSchema, externalVars: { customerId: "CUS-48213" } },
     ],
   },
   {
@@ -649,7 +651,7 @@ export const EXAMPLE_CATEGORIES: ExampleCategory[] = [
     icon: "+",
     color: "#06b6d4",
     examples: [
-      { id: "patient-intake", label: "Patient Intake Form", description: "Multiselect allergies/conditions, blood type, emergency contact", color: "#06b6d4", schema: patientIntakeSchema },
+      { id: "patient-intake", label: "Patient Intake Form", description: "Multiselect allergies/conditions, blood type, emergency contact", color: "#06b6d4", schema: patientIntakeSchema, externalVars: { appointmentId: "APT-15520" } },
     ],
   },
   {
@@ -658,8 +660,8 @@ export const EXAMPLE_CATEGORIES: ExampleCategory[] = [
     icon: "=",
     color: "#10b981",
     examples: [
-      { id: "employee-onboarding", label: "Employee Onboarding", description: "Conditional remote allowance, multiselect equipment, 4 steps", color: "#10b981", schema: employeeOnboardingSchema },
-      { id: "timeoff-request", label: "Time-off Request", description: "OR conditions, half-day fields, multiple external vars", color: "#34d399", schema: timeoffRequestSchema },
+      { id: "employee-onboarding", label: "Employee Onboarding", description: "Conditional remote allowance, multiselect equipment, 4 steps", color: "#10b981", schema: employeeOnboardingSchema, externalVars: { employeeId: "EMP-0342" } },
+      { id: "timeoff-request", label: "Time-off Request", description: "OR conditions, half-day fields, multiple external vars", color: "#34d399", schema: timeoffRequestSchema, externalVars: { employeeId: "EMP-0342", availableDays: 18 } },
     ],
   },
   {
@@ -668,7 +670,7 @@ export const EXAMPLE_CATEGORIES: ExampleCategory[] = [
     icon: "!",
     color: "#8b5cf6",
     examples: [
-      { id: "contract-signing", label: "Contract Signing", description: "Conditional identity/sign steps, amendments, external vars", color: "#8b5cf6", schema: contractSigningSchema },
+      { id: "contract-signing", label: "Contract Signing", description: "Conditional identity/sign steps, amendments, external vars", color: "#8b5cf6", schema: contractSigningSchema, externalVars: { contractId: "CTR-2026-0158", signerEmail: "alex.morgan@example.com" } },
     ],
   },
 ];

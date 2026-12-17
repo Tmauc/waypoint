@@ -34,6 +34,7 @@ export default function RunLayout({ children }: { children: React.ReactNode }) {
   return (
     <WaypointRunner
       schema={schema}
+      externalVars={example.externalVars}
       onComplete={(data) => {
         console.log("Journey completed!", data);
         router.push(`/journeys?completed=${schema.id}`);
