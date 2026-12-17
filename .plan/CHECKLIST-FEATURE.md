@@ -42,7 +42,7 @@
 - [ ] `CodeSection.tsx` — mettre à jour l'exemple de code si le workflow de base change
 - [ ] `PackagesSection.tsx` — mettre à jour si un nouveau package est ajouté
 
-### Pages MDX (`apps/docs/pages/`)
+### Pages MDX (`apps/docs/content/`)
 - [ ] **Introduction** (`introduction.mdx`) — si le workflow global change
 - [ ] **Getting Started** (`getting-started.mdx`) — si les étapes d'installation ou de setup changent
 - [ ] **Concepts** — mettre à jour la page concernée :
@@ -111,4 +111,4 @@
 | Une prop du builder | `builder/WaypointBuilder.tsx`, `docs/api-reference/builder.mdx`, `skill/references/builder.md` |
 | Un nouveau token de thème | `builder/theme.ts`, `docs/api-reference/builder.mdx`, `skill/references/builder.md` |
 | Un nouveau hook headless | `react/useWaypoint.ts` ou `useWaypointStep.ts`, `react/index.ts`, `docs/api-reference/react.mdx`, `skill/references/react.md` |
-| Un nouveau package entier | `packages/`, `apps/docs/src/components/PackagesSection.tsx`, `docs/pages/_meta.json`, `docs/api-reference/_meta.json`, nouvelle page `api-reference/*.mdx`, `skill/SKILL.md`, nouveau `skill/references/*.md`, `README.md` |
+| Un nouveau package entier | `packages/`, `apps/docs/src/components/PackagesSection.tsx`, `docs/content/_meta.ts`, `docs/content/api-reference/_meta.ts`, nouvelle page `api-reference/*.mdx`, `skill/SKILL.md`, nouveau `skill/references/*.md`, `README.md` |

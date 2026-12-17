@@ -108,24 +108,13 @@ export function HeroSection() {
           strokeLinecap="round"
           strokeLinejoin="round"
           style={{
-            animation: "bounce 2s infinite",
+            animation: "scroll-hint 2s infinite",
           }}
         >
           <polyline points="6 9 12 15 18 9" />
         </svg>
       </div>
 
-      <style jsx>{`
-        @keyframes bounce {
-          0%,
-          100% {
-            transform: translateY(0);
-          }
-          50% {
-            transform: translateY(6px);
-          }
-        }
-      `}</style>
     </section>
   );
 }

@@ -40,7 +40,7 @@ export function CodeSection() {
 
           {/* Code */}
           <pre
-            className="p-6 overflow-x-auto text-sm leading-7"
+            className="px-4 py-6 overflow-x-auto text-sm leading-5"
             style={{ background: "#0d1117", margin: 0 }}
           >
             <code>

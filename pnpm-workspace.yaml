@@ -6,6 +6,14 @@ autoInstallPeers: true
 
 overrides:
   cross-spawn: 7.1.2
+  # Nextra 4.6.1 (docs app only) declares zod ^4.1.12, but its <Layout> rejects its own props with
+  # zod 4.4 and later: https://github.com/shuding/nextra/issues/4989
+  # Known exception: zod below 4.6.6 has GHSA-mrhx-c7xc-m3w5 (memory exhaustion on oversized
+  # collections). The docs are a static export and Nextra only validates our own config and props
+  # with it, never visitor input. The published packages keep the patched zod.
+  # Remove both entries as soon as a Nextra release works with zod 4.6.6 or later.
+  "nextra>zod": 4.3.6
+  "nextra-theme-docs>zod": 4.3.6
 
 # Install policy: nothing younger than 7 days, no unlisted install script.
 minimumReleaseAge: 10080 # 7 days, in minutes

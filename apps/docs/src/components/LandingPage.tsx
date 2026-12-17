@@ -1,3 +1,5 @@
+"use client";
+
 import dynamic from "next/dynamic";
 import { HeroSection } from "./HeroSection";
 import { FeaturesSection } from "./FeaturesSection";
@@ -14,6 +16,7 @@ const BranchCanvas = dynamic(
 export function LandingPage() {
   return (
     <div
+      className="landing"
       style={{
         minHeight: "100vh",
         background: "#050510",

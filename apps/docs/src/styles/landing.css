@@ -1,9 +1,25 @@
-/* No cascade layer: the Nextra reset is unlayered and would win over layered utilities. */
-@import "tailwindcss/theme.css";
-@import "tailwindcss/utilities.css" source("..");
+@import "tailwindcss" source("..");
 
-html,
-body {
+/* Tailwind 4 changed this default: keep the previous pointer. */
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Scoped to the landing page: the docs pages have their own light and dark backgrounds. */
+html:has(.landing),
+html:has(.landing) body {
   margin: 0;
   background: #050510;
+}
+
+@keyframes scroll-hint {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
 }

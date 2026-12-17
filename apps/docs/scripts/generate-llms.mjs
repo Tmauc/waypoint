@@ -8,7 +8,7 @@
 import { readFileSync, readdirSync, writeFileSync, statSync } from "fs";
 import { join, relative } from "path";
 
-const PAGES_DIR = new URL("../pages", import.meta.url).pathname;
+const CONTENT_DIR = new URL("../content", import.meta.url).pathname;
 const OUT_FILE = new URL("../public/llms-full.txt", import.meta.url).pathname;
 
 const HEADER = `# Waypoint — Full Documentation
@@ -57,7 +57,7 @@ function stripMdxComponents(content) {
 let output = HEADER;
 
 for (const relPath of ORDER) {
-  const fullPath = join(PAGES_DIR, relPath);
+  const fullPath = join(CONTENT_DIR, relPath);
   try {
     let content = readFileSync(fullPath, "utf-8");
     content = stripFrontmatter(content);
