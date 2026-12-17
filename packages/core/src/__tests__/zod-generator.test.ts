@@ -1,3 +1,6 @@
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+
 import { describe, it, expect, beforeEach } from "vitest";
 
 import { buildZodSchema, registerCustomValidator } from "../zod-generator";
@@ -36,7 +39,7 @@ describe("required rule", () => {
     const result = schema.safeParse({ name: "" });
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.formErrors.fieldErrors.name?.[0]).toBe("Name is required");
+      expect(z.flattenError(result.error).fieldErrors.name?.[0]).toBe("Name is required");
     }
   });
 
@@ -550,7 +553,7 @@ describe("inEnum / notInEnum rules", () => {
     const result = schema.safeParse({ country: "jp" });
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.formErrors.fieldErrors.country?.[0]).toBe("Invalid country");
+      expect(z.flattenError(result.error).fieldErrors.country?.[0]).toBe("Invalid country");
     }
   });
 
@@ -786,4 +789,53 @@ describe("multiple fields", () => {
     const r2 = schema.safeParse({ firstName: "Alice", email: "not-email" });
     expect(r2.success).toBe(false);
   });
+});
+
+describe("Zod resolver compatibility", () => {
+  it("returns field errors for invalid values without throwing", async () => {
+    const schema = buildZodSchema([
+      makeField({ id: "age", type: "number", label: "Age" }),
+      ...(["text", "checkbox", "multiselect"] as const).map((type) =>
+        makeField({
+          id: type, type, label: type,
+          validation: [{ type: "required", message: "Custom required message" }],
+        })
+      ),
+    ]);
+    const result = await zodResolver(schema)(
+      { age: "not a number" },
+      {},
+      { fields: {}, shouldUseNativeValidation: false }
+    );
+    expect(result.values).toEqual({});
+    expect(result.errors.age?.message).toBe("Must be a number");
+    for (const field of ["text", "checkbox", "multiselect"]) {
+      expect(result.errors[field]?.message).toBe("Required");
+    }
+  });
+});
+
+it("preserves URL values, including whitespace, during validation", () => {
+  const schema = buildZodSchema([
+    makeField({
+      id: "website", type: "text", label: "Website",
+      validation: [{ type: "url", message: "Invalid URL" }],
+    }),
+  ]);
+  const website = "  https://example.com/path  ";
+  expect(schema.parse({ website })).toEqual({ website });
+  expect(schema.safeParse({ website: "not a URL" }).success).toBe(false);
+});
+
+it("rejects infinite numbers with the numeric validation message", () => {
+  const schema = buildZodSchema([
+    makeField({ id: "amount", type: "number", label: "Amount" }),
+  ]);
+  for (const amount of [Infinity, -Infinity, "Infinity"]) {
+    const result = schema.safeParse({ amount });
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(z.flattenError(result.error).fieldErrors.amount).toEqual(["Must be a number"]);
+    }
+  }
 });
