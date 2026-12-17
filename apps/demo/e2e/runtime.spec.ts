@@ -54,6 +54,32 @@ async function clickTerminer(page: Page) {
   await page.getByRole("button", { name: /Terminer/i }).click();
 }
 
+/** Complete deposit step 1 and wait for step 2, so that the saved state points to it */
+async function advanceToDepositStep2(page: Page) {
+  await goto(page, "/journeys/deposit/compte");
+  await fillDepositStep1(page);
+  await clickContinuer(page);
+  await expect(page.getByRole("heading", { name: "Détails du versement" })).toBeVisible();
+}
+
+async function completeDeposit(page: Page) {
+  await advanceToDepositStep2(page);
+  await fillDepositStep2(page);
+  await clickContinuer(page);
+  await fillDepositStep3(page);
+  await clickTerminer(page);
+  await expect(page).toHaveURL(/\/journeys\?completed=deposit/);
+}
+
+/** Dashboard card of a journey: the innermost block holding both its heading and an action */
+function journeyCard(page: Page, name: string) {
+  return page
+    .locator("div")
+    .filter({ has: page.getByRole("heading", { name, exact: true }) })
+    .filter({ has: page.getByRole("link").or(page.getByRole("button")) })
+    .last();
+}
+
 // ---------------------------------------------------------------------------
 // 1. Dashboard
 // ---------------------------------------------------------------------------
@@ -66,24 +92,29 @@ test.describe("Dashboard — /journeys", () => {
   });
 
   test("shows both journey cards", async ({ page }) => {
-    await expect(page.getByRole("heading", { name: "Création de projet" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Versement" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Project Creation" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Bank Deposit" })).toBeVisible();
   });
 
-  test("shows 'Commencer' when no state", async ({ page }) => {
-    const btns = page.getByRole("link", { name: /Commencer/i });
-    await expect(btns).toHaveCount(2);
+  test("shows 'Start' when no state", async ({ page }) => {
+    for (const name of ["Project Creation", "Bank Deposit"]) {
+      const card = journeyCard(page, name);
+      await expect(card.getByRole("link", { name: /Start/ })).toBeVisible();
+      await expect(card.getByRole("link", { name: /Resume/ })).toHaveCount(0);
+    }
   });
 
   test("shows step indicators for each journey", async ({ page }) => {
-    // Project — 4 steps
-    await expect(page.getByText("Informations", { exact: true })).toBeVisible();
-    await expect(page.getByText("Équipe", { exact: true })).toBeVisible();
-    await expect(page.getByText("Budget", { exact: true })).toBeVisible();
-    await expect(page.getByText("Lancement", { exact: true })).toBeVisible();
-    // Deposit — 3 steps
-    await expect(page.getByText("Compte", { exact: true })).toBeVisible();
-    await expect(page.getByText("Confirmation", { exact: true })).toBeVisible();
+    const stepsByJourney = {
+      "Project Creation": ["Informations", "Team", "Budget", "Launch"],
+      "Bank Deposit": ["Account", "Deposit", "Confirmation"],
+    };
+    for (const [name, steps] of Object.entries(stepsByJourney)) {
+      const card = journeyCard(page, name);
+      for (const step of steps) {
+        await expect(card.getByText(step, { exact: true })).toBeVisible();
+      }
+    }
   });
 });
 
@@ -98,8 +129,7 @@ test.describe("Linear navigation — Deposit", () => {
   });
 
   test("starts on step 1 — Compte bancaire", async ({ page }) => {
-    // Deposit is the second card (Project is first)
-    await page.getByRole("link", { name: /Commencer/i }).nth(1).click();
+    await journeyCard(page, "Bank Deposit").getByRole("link", { name: /Start/ }).click();
     await expect(page).toHaveURL(/\/journeys\/deposit\/compte/);
     await expect(page.getByRole("heading", { name: "Compte bancaire" })).toBeVisible();
   });
@@ -193,7 +223,7 @@ test.describe("Linear navigation — Deposit", () => {
     await expect(page.getByRole("button", { name: /Terminer/i })).toBeVisible();
   });
 
-  test("completes journey → redirects to dashboard with 'Terminé'", async ({ page }) => {
+  test("completes journey → redirects to dashboard with 'Completed'", async ({ page }) => {
     await goto(page, "/journeys/deposit/compte");
     await fillDepositStep1(page);
     await clickContinuer(page);
@@ -202,7 +232,7 @@ test.describe("Linear navigation — Deposit", () => {
     await fillDepositStep3(page);
     await clickTerminer(page);
     await expect(page).toHaveURL(/\/journeys\?completed=deposit/);
-    await expect(page.getByText("Terminé ✓")).toBeVisible();
+    await expect(journeyCard(page, "Bank Deposit").getByText("Completed", { exact: true })).toBeVisible();
   });
 });
 
@@ -264,79 +294,53 @@ test.describe("Pause & Resume", () => {
     await clearJourneyStorage(page);
   });
 
-  test("dashboard shows 'En cours' after starting deposit", async ({ page }) => {
-    await goto(page, "/journeys/deposit/compte");
-    await fillDepositStep1(page);
-    await clickContinuer(page);
-    // Now on step 2 — go back to dashboard
+  test("dashboard shows 'In progress' after starting deposit", async ({ page }) => {
+    await advanceToDepositStep2(page);
     await goto(page, "/journeys");
-    await expect(page.getByText("En cours")).toBeVisible();
+    await expect(journeyCard(page, "Bank Deposit").getByText("In progress", { exact: true })).toBeVisible();
   });
 
-  test("'Reprendre' link points to current step", async ({ page }) => {
-    await goto(page, "/journeys/deposit/compte");
-    await fillDepositStep1(page);
-    await clickContinuer(page);
+  test("'Resume' link points to current step", async ({ page }) => {
+    await advanceToDepositStep2(page);
     await goto(page, "/journeys");
-    const resumeLink = page.getByRole("link", { name: /Reprendre/i });
+    const resumeLink = journeyCard(page, "Bank Deposit").getByRole("link", { name: /Resume/ });
     await expect(resumeLink).toBeVisible();
     const href = await resumeLink.getAttribute("href");
     expect(href).toContain("/journeys/deposit/versement");
   });
 
-  test("clicking 'Reprendre' lands on correct step", async ({ page }) => {
-    await goto(page, "/journeys/deposit/compte");
-    await fillDepositStep1(page);
-    await clickContinuer(page);
+  test("clicking 'Resume' lands on correct step", async ({ page }) => {
+    await advanceToDepositStep2(page);
     await goto(page, "/journeys");
-    await page.getByRole("link", { name: /Reprendre/i }).click();
+    await journeyCard(page, "Bank Deposit").getByRole("link", { name: /Resume/ }).click();
     await expect(page).toHaveURL(/\/journeys\/deposit\/versement/);
     await expect(page.getByRole("heading", { name: "Détails du versement" })).toBeVisible();
   });
 
-  test("shows progress bar on 'En cours' card", async ({ page }) => {
-    await goto(page, "/journeys/deposit/compte");
-    await fillDepositStep1(page);
-    await clickContinuer(page);
+  test("shows progress bar on 'In progress' card", async ({ page }) => {
+    await advanceToDepositStep2(page);
     await goto(page, "/journeys");
-    await expect(page.getByText(/1\/3 étapes/)).toBeVisible();
+    await expect(journeyCard(page, "Bank Deposit").getByText("1/3 steps")).toBeVisible();
   });
 
-  test("reset clears state → shows 'Commencer'", async ({ page }) => {
-    await goto(page, "/journeys/deposit/compte");
-    await fillDepositStep1(page);
-    await clickContinuer(page);
+  test("reset clears state → shows 'Start'", async ({ page }) => {
+    await advanceToDepositStep2(page);
     await goto(page, "/journeys");
-    await page.getByRole("button", { name: /Réinitialiser/i }).click();
-    await expect(page.getByRole("link", { name: /Commencer/i }).first()).toBeVisible();
+    await journeyCard(page, "Bank Deposit").getByRole("button", { name: "Reset" }).click();
+    await expect(journeyCard(page, "Bank Deposit").getByRole("link", { name: /Start/ })).toBeVisible();
   });
 
-  test("completed journey shows 'Terminé ✓' on reload", async ({ page }) => {
-    // Complete the full deposit journey
-    await goto(page, "/journeys/deposit/compte");
-    await fillDepositStep1(page);
-    await clickContinuer(page);
-    await fillDepositStep2(page);
-    await clickContinuer(page);
-    await fillDepositStep3(page);
-    await clickTerminer(page);
+  test("completed journey shows 'Completed' on reload", async ({ page }) => {
+    await completeDeposit(page);
     // Reload dashboard
     await goto(page, "/journeys");
-    await expect(page.getByText("Terminé ✓")).toBeVisible();
+    await expect(journeyCard(page, "Bank Deposit").getByText("Completed", { exact: true })).toBeVisible();
   });
 
-  test("'Recommencer' after completion clears state", async ({ page }) => {
-    // Complete the journey
-    await goto(page, "/journeys/deposit/compte");
-    await fillDepositStep1(page);
-    await clickContinuer(page);
-    await fillDepositStep2(page);
-    await clickContinuer(page);
-    await fillDepositStep3(page);
-    await clickTerminer(page);
-    // Click recommencer
-    await page.getByRole("button", { name: /Recommencer/i }).click();
-    await expect(page.getByRole("link", { name: /Commencer/i }).first()).toBeVisible();
+  test("'Restart' after completion clears state", async ({ page }) => {
+    await completeDeposit(page);
+    await journeyCard(page, "Bank Deposit").getByRole("button", { name: "Restart" }).click();
+    await expect(journeyCard(page, "Bank Deposit").getByRole("link", { name: /Start/ })).toBeVisible();
   });
 });
 
@@ -361,9 +365,7 @@ test.describe("Deep-link redirect", () => {
   });
 
   test("navigating to current step with valid state stays on that step", async ({ page }) => {
-    await goto(page, "/journeys/deposit/compte");
-    await fillDepositStep1(page);
-    await clickContinuer(page);
+    await advanceToDepositStep2(page);
     // We're on step 2, reload it directly
     await goto(page, "/journeys/deposit/versement");
     await expect(page).toHaveURL(/\/journeys\/deposit\/versement/);
