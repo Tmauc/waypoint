@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import { useBuilderStore } from "../store/builder-store";
 import { useBuilderReadOnly } from "../context";
 import {
@@ -81,7 +81,7 @@ export function StepList() {
           disabled={readOnly}
           onReorder={tryMove}
           renderOverlay={renderOverlay}
-          renderItem={(id, index) => {
+          renderItem={(_id, index) => {
             const step = steps[index];
             const isSelected = step.id === selectedStepId;
             const hasCondition = !!step.visibleWhen;

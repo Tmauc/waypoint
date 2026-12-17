@@ -4,7 +4,7 @@ import { type ConditionGroup, type ConditionOperator, type ConditionRule } from 
 import { useBuilderExternalEnums } from "../context";
 import { useAllFieldPaths } from "../hooks/useAllFieldPaths";
 
-const OPERATORS: { value: ConditionOperator; label: string; hasValue: boolean }[] = [
+const OPERATORS: { value: ConditionOperator; label: string; hasValue: boolean; isEnum?: boolean }[] = [
   { value: "equals", label: "equals", hasValue: true },
   { value: "notEquals", label: "not equals", hasValue: true },
   { value: "greaterThan", label: ">", hasValue: true },
@@ -20,7 +20,7 @@ const OPERATORS: { value: ConditionOperator; label: string; hasValue: boolean }[
   { value: "notExists", label: "not exists", hasValue: false },
   { value: "inEnum", label: "is in enum", hasValue: true, isEnum: true },
   { value: "notInEnum", label: "not in enum", hasValue: true, isEnum: true },
-] as { value: ConditionOperator; label: string; hasValue: boolean; isEnum?: boolean }[];
+];
 
 interface ConditionBuilderProps {
   value: ConditionGroup | undefined;

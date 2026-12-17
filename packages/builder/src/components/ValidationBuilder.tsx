@@ -4,7 +4,7 @@ import type { ValidationRule, ValidationRuleType } from "@waypointjs/core";
 import { useBuilderExternalEnums } from "../context";
 import { useAllFieldPaths } from "../hooks/useAllFieldPaths";
 
-const VALIDATION_RULES: { type: ValidationRuleType; label: string; hasValue: boolean }[] = [
+const VALIDATION_RULES: { type: ValidationRuleType; label: string; hasValue: boolean; isEnum?: boolean }[] = [
   { type: "required", label: "Required", hasValue: false },
   { type: "min", label: "Min value", hasValue: true },
   { type: "max", label: "Max value", hasValue: true },
@@ -25,7 +25,7 @@ const VALIDATION_RULES: { type: ValidationRuleType; label: string; hasValue: boo
   { type: "inEnum", label: "is in enum", hasValue: true, isEnum: true },
   { type: "notInEnum", label: "not in enum", hasValue: true, isEnum: true },
   { type: "custom", label: "Custom validator", hasValue: false },
-] as { type: ValidationRuleType; label: string; hasValue: boolean; isEnum?: boolean }[];
+];
 
 const COMPARATOR_TYPES: Set<ValidationRuleType> = new Set([
   "equals", "notEquals", "greaterThan", "greaterThanOrEqual",
