@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useBuilderStore } from "../store/builder-store";
 import { useBuilderReadOnly } from "../context";
 import {
