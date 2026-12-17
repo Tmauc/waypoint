@@ -13,7 +13,7 @@ export default function ProjectLayout({ children }: { children: React.ReactNode 
       schema={projectSchema}
       onComplete={(data) => {
         console.log("✅ Project created!", data);
-        router.push("/journeys?completed=project");
+        router.push(`/journeys?completed=${projectSchema.id}`);
       }}
       onStepComplete={(stepId, data) => {
         console.log(`📌 Step "${stepId}" saved`, data);

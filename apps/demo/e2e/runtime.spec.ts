@@ -276,6 +276,26 @@ test.describe("Conditional navigation — Project", () => {
     await expect(page).toHaveURL(/\/journeys\/project\/budget/);
   });
 
+  test("completion marks the dashboard card even without saved state", async ({ page }) => {
+    await goto(page, "/journeys/project/informations");
+    await fillProjectStep1(page, "personal");
+    await clickContinue(page);
+    await page.getByLabel("Budget range").selectOption("10k-50k");
+    await page.getByLabel("Currency").selectOption("EUR");
+    await clickContinue(page);
+    await page.getByLabel("Desired launch date").fill("2030-01-15");
+    await page.getByLabel("Priority").selectOption("medium");
+    await clickFinish(page);
+    await expect(page).toHaveURL(/\/journeys\?completed=/);
+    const badge = journeyCard(page, "Project Creation").getByText("Completed", { exact: true });
+    await expect(badge).toBeVisible();
+
+    // Only the URL is left to tell which journey was completed
+    await clearJourneyStorage(page);
+    await page.reload();
+    await expect(badge).toBeVisible();
+  });
+
   test("type=personal — progress calculated on 3 visible steps (not 4)", async ({ page }) => {
     await goto(page, "/journeys/project/informations");
     await fillProjectStep1(page, "personal");
