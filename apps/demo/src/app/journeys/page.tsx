@@ -55,7 +55,7 @@ const LIVE_JOURNEYS: JourneyCardData[] = [
     description: "Configure a new project: basic info, team, budget, launch.",
     color: "#a78bfa",
     steps: [
-      { id: "informations", title: "Informations", url: "/journeys/project/informations" },
+      { id: "informations", title: "Information", url: "/journeys/project/informations" },
       { id: "equipe", title: "Team", url: "/journeys/project/equipe" },
       { id: "budget", title: "Budget", url: "/journeys/project/budget" },
       { id: "lancement", title: "Launch", url: "/journeys/project/lancement" },
