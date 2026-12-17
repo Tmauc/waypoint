@@ -140,7 +140,11 @@ function PersonalFields() {
 
 ## Adding validation
 
-Combine `buildZodSchema` with react-hook-form manually:
+Combine `buildZodSchema` with react-hook-form manually. `buildZodSchema` returns a Zod 4 schema, so install Zod 4 and `@hookform/resolvers` 5 or later when calling `zodResolver` yourself:
+
+```bash
+pnpm add zod@^4 @hookform/resolvers@^5 react-hook-form
+```
 
 ```tsx
 import { useForm } from "react-hook-form";

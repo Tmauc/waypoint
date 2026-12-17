@@ -45,18 +45,23 @@ function buildFieldSchema(field: FieldDefinition, externalEnums?: ExternalEnum[]
   const isMultiSelect = field.type === "multiselect";
 
   if (isCheckbox) {
-    const base = z.boolean();
+    const base = z.boolean({
+      error: (issue) => issue.input === undefined ? "Required" : undefined,
+    });
     return isRequired ? base : base.optional();
   }
 
   if (isMultiSelect) {
-    const base = z.array(z.string());
+    const base = z.array(
+      z.string({ error: (issue) => issue.input === undefined ? "Required" : undefined }),
+      { error: (issue) => issue.input === undefined ? "Required" : undefined }
+    );
     return isRequired ? base.min(1, rules.find((r) => r.type === "required")?.message ?? "Required") : base.optional();
   }
 
   if (isNumeric) {
     let numSchema = z.coerce.number({
-      invalid_type_error: "Must be a number",
+      error: "Must be a number",
     });
 
     const numRefineRules: Array<{ fn: (v: number) => boolean; message: string }> = [];
@@ -106,8 +111,8 @@ function buildFieldSchema(field: FieldDefinition, externalEnums?: ExternalEnum[]
   }
 
   // String-based fields — build base schema first (ZodString methods only),
-  // then apply .refine() transforms last (they return ZodEffects, not ZodString).
-  let strSchema = z.string();
+  // then apply custom refinements last.
+  let strSchema = z.string({ error: (issue) => issue.input === undefined ? "Required" : undefined });
 
   const refineRules: Array<{ fn: (v: unknown) => boolean; message: string }> = [];
 
@@ -130,7 +135,15 @@ function buildFieldSchema(field: FieldDefinition, externalEnums?: ExternalEnum[]
         strSchema = strSchema.email(rule.message);
         break;
       case "url":
-        strSchema = strSchema.url(rule.message);
+        // Match Zod 3 URL validation without trimming or normalizing the value.
+        strSchema = strSchema.refine((value) => {
+          try {
+            new URL(value);
+            return true;
+          } catch {
+            return false;
+          }
+        }, rule.message);
         break;
       case "regex":
         if (rule.value !== undefined && rule.value !== null) {
@@ -236,7 +249,7 @@ function buildFieldSchema(field: FieldDefinition, externalEnums?: ExternalEnum[]
   // Apply optional before refines (ZodString → ZodOptional or keep as ZodString)
   let finalSchema: z.ZodTypeAny = isRequired ? strSchema : strSchema.optional();
 
-  // Append custom .refine() calls (return ZodEffects, safe as ZodTypeAny)
+  // Append custom refinements.
   for (const { fn, message } of refineRules) {
     finalSchema = finalSchema.refine(fn, message);
   }
@@ -260,7 +273,7 @@ export function buildZodSchema(
   externalEnums?: ExternalEnum[],
   data?: JourneyData
 ): z.ZodObject<z.ZodRawShape> {
-  const shape: z.ZodRawShape = {};
+  const shape: Record<string, z.ZodType> = {};
 
   for (const resolvedField of fields) {
     if (!resolvedField.visible) continue;

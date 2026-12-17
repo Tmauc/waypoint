@@ -5,8 +5,9 @@ import { EXAMPLES } from "../../../builder/examples";
 export const dynamicParams = false;
 export const generateStaticParams = () => EXAMPLES.map((example) => ({ schemaId: example.id }));
 
-export default function RunIndexPage({ params }: { params: { schemaId: string } }) {
-  const example = EXAMPLES.find((e) => e.id === params.schemaId);
+export default async function RunIndexPage({ params }: { params: Promise<{ schemaId: string }> }) {
+  const { schemaId } = await params;
+  const example = EXAMPLES.find((e) => e.id === schemaId);
   if (!example) redirect("/journeys");
-  redirect(`/journeys/run/${params.schemaId}/${example.schema.steps[0]?.id}`);
+  redirect(`/journeys/run/${schemaId}/${example.schema.steps[0]?.id}`);
 }
