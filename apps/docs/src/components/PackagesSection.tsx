@@ -57,7 +57,7 @@ export function PackagesSection() {
             >
               <div>
                 <h3
-                  className="text-xs font-mono font-semibold mb-3 px-2 py-1 rounded inline-block"
+                  className="text-xs font-mono font-semibold mb-3 px-2 py-1 rounded-sm inline-block"
                   style={{
                     color: pkg.accent,
                     background: `${pkg.accent}18`,
@@ -74,7 +74,7 @@ export function PackagesSection() {
               </div>
 
               <div
-                className="mt-auto font-mono text-xs px-3 py-2 rounded"
+                className="mt-auto font-mono text-xs px-3 py-2 rounded-sm"
                 style={{
                   background: "rgba(0,0,0,0.4)",
                   color: "rgba(255,255,255,0.5)",

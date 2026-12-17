@@ -81,7 +81,7 @@ export function StepList() {
           disabled={readOnly}
           onReorder={tryMove}
           renderOverlay={renderOverlay}
-          renderItem={(id, index) => {
+          renderItem={(_id, index) => {
             const step = steps[index];
             const isSelected = step.id === selectedStepId;
             const hasCondition = !!step.visibleWhen;

@@ -22,14 +22,14 @@ export function StepCard({
   isLast = false,
 }: StepCardProps) {
   return (
-    <div className="rounded-xl border bg-white p-8 shadow-sm">
+    <div className="rounded-xl border border-gray-200 bg-white p-8 shadow-xs">
       <h2 className="mb-6 text-2xl font-semibold text-gray-900">{title}</h2>
       <div className="mb-8">{children}</div>
       <div className="flex justify-between">
         {!isFirst ? (
           <button
             onClick={onBack}
-            className="rounded-lg border px-5 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
+            className="rounded-lg border border-gray-200 px-5 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
           >
             {backLabel}
           </button>

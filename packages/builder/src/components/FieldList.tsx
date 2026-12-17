@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import { useBuilderStore } from "../store/builder-store";
 import { useBuilderReadOnly, useBuilderCustomTypes, useBuilderExternalEnums } from "../context";
 import { isFieldMoveValid } from "../utils/step-dependencies";
@@ -102,7 +102,7 @@ export function FieldList() {
           disabled={readOnly}
           onReorder={tryMove}
           renderOverlay={renderOverlay}
-          renderItem={(id, index) => {
+          renderItem={(_id, index) => {
             const field = step.fields[index];
             const isSelected = field.id === selectedFieldId;
             const isRequired = field.validation?.some((v) => v.type === "required") ?? false;

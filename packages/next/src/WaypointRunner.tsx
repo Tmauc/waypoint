@@ -103,10 +103,15 @@ export function WaypointRunner({
   const store = storeRef.current;
 
   // Subscribe to missing blocking vars to show error UI reactively
-  const missingVars = useStore(store, (s: WaypointRuntimeStore) => {
-    if (!s.schema) return [];
-    return resolveTree(s.schema, s.data, s.externalVars).missingExternalVars;
-  });
+  const runtimeSchema = useStore(store, (s: WaypointRuntimeStore) => s.schema);
+  const runtimeData = useStore(store, (s: WaypointRuntimeStore) => s.data);
+  const runtimeExternalVars = useStore(store, (s: WaypointRuntimeStore) => s.externalVars);
+  const missingVars = useMemo(
+    () => runtimeSchema
+      ? resolveTree(runtimeSchema, runtimeData, runtimeExternalVars).missingExternalVars
+      : [],
+    [runtimeSchema, runtimeData, runtimeExternalVars]
+  );
 
   // ---------------------------------------------------------------------------
   // Init / Resume on mount

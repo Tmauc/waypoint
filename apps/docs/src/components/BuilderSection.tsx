@@ -48,7 +48,7 @@ export function BuilderSection() {
           >
             Drop{" "}
             <code
-              className="text-sm px-1.5 py-0.5 rounded"
+              className="text-sm px-1.5 py-0.5 rounded-sm"
               style={{
                 background: "rgba(245,158,11,0.12)",
                 color: "#f59e0b",
@@ -90,7 +90,7 @@ export function BuilderSection() {
                 ◈ waypoint
               </span>
               <span
-                className="text-xs px-2 py-0.5 rounded"
+                className="text-xs px-2 py-0.5 rounded-sm"
                 style={{
                   background: "rgba(245,158,11,0.15)",
                   color: "#f59e0b",
@@ -145,7 +145,7 @@ export function BuilderSection() {
                 {/* Field config rows */}
                 <ConfigRow label="Type">
                   <span
-                    className="text-xs px-2 py-1 rounded font-mono"
+                    className="text-xs px-2 py-1 rounded-sm font-mono"
                     style={{
                       background: "rgba(139,92,246,0.15)",
                       color: "#a78bfa",
@@ -166,7 +166,7 @@ export function BuilderSection() {
                 </ConfigRow>
                 <ConfigRow label="Validation">
                   <span
-                    className="text-xs px-2 py-0.5 rounded"
+                    className="text-xs px-2 py-0.5 rounded-sm"
                     style={{
                       background: "rgba(239,68,68,0.12)",
                       color: "#f87171",
@@ -282,7 +282,7 @@ function MockBtn({
       aria-hidden="true"
       tabIndex={-1}
       title={title}
-      className="text-xs px-2 sm:px-3 py-1.5 rounded font-medium"
+      className="text-xs px-2 sm:px-3 py-1.5 rounded-sm font-medium"
       style={
         accent
           ? {
@@ -365,7 +365,7 @@ function StepItem({
       }}
     >
       <span
-        className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+        className="w-1.5 h-1.5 rounded-full shrink-0"
         style={{ background: active ? "#a78bfa" : "rgba(255,255,255,0.2)" }}
       />
       <span
@@ -376,7 +376,7 @@ function StepItem({
       </span>
       {conditional && (
         <span
-          className="text-xs px-1.5 py-0.5 rounded"
+          className="text-xs leading-4 px-1.5 py-0.5 rounded-sm"
           style={{
             background: "rgba(245,158,11,0.12)",
             color: "#f59e0b",
@@ -413,7 +413,7 @@ function FieldItem({
       }}
     >
       <span
-        className="text-xs px-1.5 py-0.5 rounded font-mono flex-shrink-0"
+        className="text-xs leading-4 px-1.5 py-0.5 rounded-sm font-mono shrink-0"
         style={{
           background: "rgba(255,255,255,0.06)",
           color: "rgba(255,255,255,0.35)",
@@ -445,7 +445,7 @@ function ConfigRow({
   return (
     <div className="flex items-start gap-3">
       <span
-        className="text-xs w-20 flex-shrink-0 pt-1"
+        className="text-xs w-20 shrink-0 pt-1"
         style={{ color: "rgba(255,255,255,0.3)" }}
       >
         {label}
@@ -458,7 +458,7 @@ function ConfigRow({
 function MockInput({ value }: { value: string }) {
   return (
     <div
-      className="text-xs px-2 py-1 rounded w-full"
+      className="text-xs px-2 py-1 rounded-sm w-full"
       style={{
         background: "rgba(255,255,255,0.05)",
         border: "1px solid rgba(255,255,255,0.1)",
@@ -474,7 +474,7 @@ function OptionRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center gap-2">
       <div
-        className="text-xs px-2 py-0.5 rounded flex-1"
+        className="text-xs px-2 py-0.5 rounded-sm flex-1"
         style={{
           background: "rgba(255,255,255,0.04)",
           border: "1px solid rgba(255,255,255,0.08)",
@@ -484,7 +484,7 @@ function OptionRow({ label, value }: { label: string; value: string }) {
         {label}
       </div>
       <div
-        className="text-xs px-2 py-0.5 rounded flex-1"
+        className="text-xs px-2 py-0.5 rounded-sm flex-1"
         style={{
           background: "rgba(255,255,255,0.04)",
           border: "1px solid rgba(255,255,255,0.08)",
@@ -509,7 +509,7 @@ function ConditionPill({
 }) {
   return (
     <span
-      className="text-xs px-2 py-1 rounded font-mono"
+      className="text-xs px-2 py-1 rounded-sm font-mono"
       style={
         amber
           ? {
