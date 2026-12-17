@@ -41,7 +41,7 @@ export function HeroSection() {
 
         {/* Tagline */}
         <p
-          className="text-lg sm:text-xl max-w-xl leading-relaxed"
+          className="text-lg sm:text-xl max-w-xl leading-relaxed sm:leading-7"
           style={{ color: "rgba(255,255,255,0.6)" }}
         >
           Multi-step journey navigation for React & Next.js.

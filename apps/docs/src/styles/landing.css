@@ -1,5 +1,6 @@
-@tailwind components;
-@tailwind utilities;
+/* No cascade layer: the Nextra reset is unlayered and would win over layered utilities. */
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css" source("..");
 
 html,
 body {
