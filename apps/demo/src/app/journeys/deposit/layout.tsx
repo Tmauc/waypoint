@@ -12,11 +12,11 @@ export default function DepositLayout({ children }: { children: React.ReactNode 
     <WaypointRunner
       schema={depositSchema}
       onComplete={(data) => {
-        console.log("✅ Versement confirmé !", data);
+        console.log("✅ Deposit confirmed!", data);
         router.push("/journeys?completed=deposit");
       }}
       onStepComplete={(stepId, data) => {
-        console.log(`📌 Étape "${stepId}" sauvegardée`, data);
+        console.log(`📌 Step "${stepId}" saved`, data);
       }}
     >
       {children}

@@ -44,7 +44,7 @@ export const userOnboardingSchema: WaypointSchema = {
       },
       fields: [
         { id: "companyName", type: "text", label: "Company name", validation: [{ type: "required", message: "Required" }] },
-        { id: "siren", type: "text", label: "SIREN / Registration number", validation: [{ type: "required", message: "Required" }, { type: "minLength", value: "9", message: "9 digits minimum" }] },
+        { id: "siren", type: "text", label: "Company registration number", validation: [{ type: "required", message: "Required" }, { type: "minLength", value: "9", message: "9 digits minimum" }] },
         { id: "employees", type: "select", label: "Number of employees", options: [{ label: "1-10", value: "1-10" }, { label: "11-50", value: "11-50" }, { label: "51-200", value: "51-200" }, { label: "200+", value: "200+" }] },
       ],
     },
@@ -191,7 +191,7 @@ export const loanSchema: WaypointSchema = {
       title: "Income",
       url: "/loan/income",
       fields: [
-        { id: "employmentStatus", type: "select", label: "Employment status", options: [{ label: "Employed (CDI)", value: "cdi" }, { label: "Employed (CDD)", value: "cdd" }, { label: "Self-employed", value: "self" }, { label: "Retired", value: "retired" }, { label: "Unemployed", value: "unemployed" }], validation: [{ type: "required", message: "Required" }] },
+        { id: "employmentStatus", type: "select", label: "Employment status", options: [{ label: "Employed (permanent)", value: "cdi" }, { label: "Employed (fixed-term)", value: "cdd" }, { label: "Self-employed", value: "self" }, { label: "Retired", value: "retired" }, { label: "Unemployed", value: "unemployed" }], validation: [{ type: "required", message: "Required" }] },
         { id: "monthlyIncome", type: "number", label: "Monthly net income", validation: [{ type: "required", message: "Required" }, { type: "min", value: "0", message: "Must be positive" }] },
         { id: "employer", type: "text", label: "Employer name", dependsOn: ["income.employmentStatus"], visibleWhen: { combinator: "or", rules: [{ field: "income.employmentStatus", operator: "equals", value: "cdi" }, { field: "income.employmentStatus", operator: "equals", value: "cdd" }] } },
         { id: "companyAge", type: "number", label: "Years in business", dependsOn: ["income.employmentStatus"], visibleWhen: { combinator: "and", rules: [{ field: "income.employmentStatus", operator: "equals", value: "self" }] }, validation: [{ type: "required", message: "Required for self-employed" }] },

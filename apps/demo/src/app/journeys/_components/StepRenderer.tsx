@@ -44,7 +44,7 @@ function Field({
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         <label htmlFor={id} style={{ fontSize: 12, fontWeight: 500, color: "rgba(255,255,255,0.55)" }}>{label}</label>
         <select id={id} {...register(id)} style={{ ...style, colorScheme: "dark" }}>
-          <option value="">— Sélectionner —</option>
+          <option value="">— Select —</option>
           {options?.map((o) => (
             <option key={String(o.value)} value={String(o.value)}>
               {o.label}
@@ -171,7 +171,7 @@ export function StepRenderer({ journeyName, journeyHref }: { journeyName: string
   if (!currentStep) {
     return (
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", fontSize: 13, color: "rgba(255,255,255,0.3)" }}>
-        Chargement…
+        Loading…
       </div>
     );
   }
@@ -181,7 +181,7 @@ export function StepRenderer({ journeyName, journeyHref }: { journeyName: string
       {/* Breadcrumb */}
       <div style={{ width: "100%", maxWidth: 512, marginBottom: 24, display: "flex", alignItems: "center", gap: 8, fontSize: 13, color: "rgba(255,255,255,0.35)" }}>
         <Link href="/journeys" style={{ color: "rgba(255,255,255,0.35)", textDecoration: "none" }}>
-          Parcours
+          Journeys
         </Link>
         <span>›</span>
         <Link href={journeyHref} style={{ color: "rgba(255,255,255,0.35)", textDecoration: "none" }}>
@@ -194,8 +194,8 @@ export function StepRenderer({ journeyName, journeyHref }: { journeyName: string
       {/* Progress */}
       <div style={{ width: "100%", maxWidth: 512, marginBottom: 28 }}>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "rgba(255,255,255,0.3)", marginBottom: 6 }}>
-          <span>{progress}% complété</span>
-          <span>{isLastStep ? "Dernière étape" : "En cours…"}</span>
+          <span>{progress}% complete</span>
+          <span>{isLastStep ? "Last step" : "In progress…"}</span>
         </div>
         <div style={{ height: 4, background: "rgba(255,255,255,0.07)", borderRadius: 999, overflow: "hidden" }}>
           <div
@@ -270,7 +270,7 @@ export function StepRenderer({ journeyName, journeyHref }: { journeyName: string
                   cursor: "pointer",
                 }}
               >
-                ← Retour
+                ← Back
               </button>
             ) : (
               <Link
@@ -283,7 +283,7 @@ export function StepRenderer({ journeyName, journeyHref }: { journeyName: string
                   textDecoration: "none",
                 }}
               >
-                ← Quitter
+                ← Exit
               </Link>
             )}
 
@@ -305,7 +305,7 @@ export function StepRenderer({ journeyName, journeyHref }: { journeyName: string
                     opacity: isSubmitting ? 0.6 : 1,
                   }}
                 >
-                  Passer
+                  Skip
                 </button>
               )}
               <button
@@ -324,10 +324,10 @@ export function StepRenderer({ journeyName, journeyHref }: { journeyName: string
                 }}
               >
                 {isSubmitting
-                  ? "Enregistrement…"
+                  ? "Saving…"
                   : isLastStep
-                  ? "Terminer ✓"
-                  : "Continuer →"}
+                  ? "Finish ✓"
+                  : "Continue →"}
               </button>
             </div>
           </div>

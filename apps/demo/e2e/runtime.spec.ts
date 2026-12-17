@@ -21,53 +21,53 @@ async function goto(page: Page, url: string) {
   await page.goto(url);
 }
 
-// Fill deposit step 1 — Compte bancaire
+// Fill deposit step 1 — Bank account
 async function fillDepositStep1(page: Page) {
-  await page.getByLabel("Titulaire du compte").fill("Jean Dupont");
+  await page.getByLabel("Account holder").fill("Jane Smith");
   await page.getByLabel("IBAN").fill("FR7630006000011234567890189");
 }
 
-// Fill deposit step 2 — Détails du versement
+// Fill deposit step 2 — Deposit details
 async function fillDepositStep2(page: Page) {
-  await page.getByLabel("Montant (€)").fill("250");
-  await page.getByLabel("Fréquence").selectOption("monthly");
+  await page.getByLabel("Amount (€)").fill("250");
+  await page.getByLabel("Frequency").selectOption("monthly");
 }
 
 // Fill deposit step 3 — Confirmation
 async function fillDepositStep3(page: Page) {
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
-  await page.getByLabel("Date d'exécution").fill(tomorrow.toISOString().split("T")[0]);
+  await page.getByLabel("Execution date").fill(tomorrow.toISOString().split("T")[0]);
 }
 
-// Fill project step 1 — Informations générales
+// Fill project step 1 — General information
 async function fillProjectStep1(page: Page, type: "personal" | "pro") {
-  await page.getByLabel("Nom du projet").fill("Projet Test");
-  await page.getByLabel("Type de projet").selectOption(type === "pro" ? "pro" : "personal");
+  await page.getByLabel("Project name").fill("Test project");
+  await page.getByLabel("Project type").selectOption(type === "pro" ? "pro" : "personal");
 }
 
-async function clickContinuer(page: Page) {
-  await page.getByRole("button", { name: /Continuer/i }).click();
+async function clickContinue(page: Page) {
+  await page.getByRole("button", { name: /Continue/i }).click();
 }
 
-async function clickTerminer(page: Page) {
-  await page.getByRole("button", { name: /Terminer/i }).click();
+async function clickFinish(page: Page) {
+  await page.getByRole("button", { name: /Finish/i }).click();
 }
 
 /** Complete deposit step 1 and wait for step 2, so that the saved state points to it */
 async function advanceToDepositStep2(page: Page) {
   await goto(page, "/journeys/deposit/compte");
   await fillDepositStep1(page);
-  await clickContinuer(page);
-  await expect(page.getByRole("heading", { name: "Détails du versement" })).toBeVisible();
+  await clickContinue(page);
+  await expect(page.getByRole("heading", { name: "Deposit details" })).toBeVisible();
 }
 
 async function completeDeposit(page: Page) {
   await advanceToDepositStep2(page);
   await fillDepositStep2(page);
-  await clickContinuer(page);
+  await clickContinue(page);
   await fillDepositStep3(page);
-  await clickTerminer(page);
+  await clickFinish(page);
   await expect(page).toHaveURL(/\/journeys\?completed=deposit/);
 }
 
@@ -106,7 +106,7 @@ test.describe("Dashboard — /journeys", () => {
 
   test("shows step indicators for each journey", async ({ page }) => {
     const stepsByJourney = {
-      "Project Creation": ["Informations", "Team", "Budget", "Launch"],
+      "Project Creation": ["Information", "Team", "Budget", "Launch"],
       "Bank Deposit": ["Account", "Deposit", "Confirmation"],
     };
     for (const [name, steps] of Object.entries(stepsByJourney)) {
@@ -128,79 +128,79 @@ test.describe("Linear navigation — Deposit", () => {
     await clearJourneyStorage(page);
   });
 
-  test("starts on step 1 — Compte bancaire", async ({ page }) => {
+  test("starts on step 1 — Bank account", async ({ page }) => {
     await journeyCard(page, "Bank Deposit").getByRole("link", { name: /Start/ }).click();
     await expect(page).toHaveURL(/\/journeys\/deposit\/compte/);
-    await expect(page.getByRole("heading", { name: "Compte bancaire" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Bank account" })).toBeVisible();
   });
 
   test("shows 25% progress on step 1", async ({ page }) => {
     await goto(page, "/journeys/deposit/compte");
-    await expect(page.getByText("25% complété")).toBeVisible();
+    await expect(page.getByText("25% complete")).toBeVisible();
   });
 
   test("shows breadcrumb with journey name", async ({ page }) => {
     await goto(page, "/journeys/deposit/compte");
-    await expect(page.getByRole("link", { name: "Parcours" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Versement" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Compte bancaire" })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("link", { name: "Journeys" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Bank Deposit" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Bank account" })).toBeVisible();
   });
 
-  test("shows 'Quitter' link on first step", async ({ page }) => {
+  test("shows 'Exit' link on first step", async ({ page }) => {
     await goto(page, "/journeys/deposit/compte");
-    await expect(page.getByRole("link", { name: /Quitter/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Exit/i })).toBeVisible();
   });
 
   test("validates required fields on submit", async ({ page }) => {
     await goto(page, "/journeys/deposit/compte");
-    await clickContinuer(page);
-    await expect(page.getByText("Obligatoire").first()).toBeVisible();
+    await clickContinue(page);
+    await expect(page.getByText("Required").first()).toBeVisible();
   });
 
   test("validates IBAN min length", async ({ page }) => {
     await goto(page, "/journeys/deposit/compte");
-    await page.getByLabel("Titulaire du compte").fill("Jean Dupont");
+    await page.getByLabel("Account holder").fill("Jane Smith");
     await page.getByLabel("IBAN").fill("FR76");
-    await clickContinuer(page);
-    await expect(page.getByText("IBAN invalide")).toBeVisible();
+    await clickContinue(page);
+    await expect(page.getByText("Invalid IBAN")).toBeVisible();
   });
 
   test("navigates step 1 → 2 after valid submit", async ({ page }) => {
     await goto(page, "/journeys/deposit/compte");
     await fillDepositStep1(page);
-    await clickContinuer(page);
+    await clickContinue(page);
     await expect(page).toHaveURL(/\/journeys\/deposit\/versement/);
-    await expect(page.getByRole("heading", { name: "Détails du versement" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Deposit details" })).toBeVisible();
   });
 
   test("progress updates on step 2", async ({ page }) => {
     await goto(page, "/journeys/deposit/compte");
     await fillDepositStep1(page);
-    await clickContinuer(page);
-    await expect(page.getByText("50% complété")).toBeVisible();
+    await clickContinue(page);
+    await expect(page.getByText("50% complete")).toBeVisible();
   });
 
-  test("shows 'Retour' button on step 2", async ({ page }) => {
+  test("shows 'Back' button on step 2", async ({ page }) => {
     await goto(page, "/journeys/deposit/compte");
     await fillDepositStep1(page);
-    await clickContinuer(page);
-    await expect(page.getByRole("button", { name: /Retour/i })).toBeVisible();
+    await clickContinue(page);
+    await expect(page.getByRole("button", { name: /Back/i })).toBeVisible();
   });
 
   test("back navigation step 2 → 1", async ({ page }) => {
     await goto(page, "/journeys/deposit/compte");
     await fillDepositStep1(page);
-    await clickContinuer(page);
-    await page.getByRole("button", { name: /Retour/i }).click();
+    await clickContinue(page);
+    await page.getByRole("button", { name: /Back/i }).click();
     await expect(page).toHaveURL(/\/journeys\/deposit\/compte/);
   });
 
   test("navigates step 2 → 3", async ({ page }) => {
     await goto(page, "/journeys/deposit/compte");
     await fillDepositStep1(page);
-    await clickContinuer(page);
+    await clickContinue(page);
     await fillDepositStep2(page);
-    await clickContinuer(page);
+    await clickContinue(page);
     await expect(page).toHaveURL(/\/journeys\/deposit\/confirmation/);
     await expect(page.getByRole("heading", { name: "Confirmation" })).toBeVisible();
   });
@@ -208,36 +208,36 @@ test.describe("Linear navigation — Deposit", () => {
   test("progress at 75% on step 3", async ({ page }) => {
     await goto(page, "/journeys/deposit/compte");
     await fillDepositStep1(page);
-    await clickContinuer(page);
+    await clickContinue(page);
     await fillDepositStep2(page);
-    await clickContinuer(page);
-    await expect(page.getByText("75% complété")).toBeVisible();
+    await clickContinue(page);
+    await expect(page.getByText("75% complete")).toBeVisible();
   });
 
-  test("shows 'Terminer' button on last step", async ({ page }) => {
+  test("shows 'Finish' button on last step", async ({ page }) => {
     await goto(page, "/journeys/deposit/compte");
     await fillDepositStep1(page);
-    await clickContinuer(page);
+    await clickContinue(page);
     await fillDepositStep2(page);
-    await clickContinuer(page);
-    await expect(page.getByRole("button", { name: /Terminer/i })).toBeVisible();
+    await clickContinue(page);
+    await expect(page.getByRole("button", { name: /Finish/i })).toBeVisible();
   });
 
   test("completes journey → redirects to dashboard with 'Completed'", async ({ page }) => {
     await goto(page, "/journeys/deposit/compte");
     await fillDepositStep1(page);
-    await clickContinuer(page);
+    await clickContinue(page);
     await fillDepositStep2(page);
-    await clickContinuer(page);
+    await clickContinue(page);
     await fillDepositStep3(page);
-    await clickTerminer(page);
+    await clickFinish(page);
     await expect(page).toHaveURL(/\/journeys\?completed=deposit/);
     await expect(journeyCard(page, "Bank Deposit").getByText("Completed", { exact: true })).toBeVisible();
   });
 });
 
 // ---------------------------------------------------------------------------
-// 3. Conditional navigation — Project (step "equipe" conditionnel)
+// 3. Conditional navigation — Project (conditional "equipe" step)
 // ---------------------------------------------------------------------------
 
 test.describe("Conditional navigation — Project", () => {
@@ -246,31 +246,31 @@ test.describe("Conditional navigation — Project", () => {
     await clearJourneyStorage(page);
   });
 
-  test("type=personal skips 'Equipe' step → goes to Budget", async ({ page }) => {
+  test("type=personal skips 'Team' step → goes to Budget", async ({ page }) => {
     await goto(page, "/journeys/project/informations");
     await fillProjectStep1(page, "personal");
-    await clickContinuer(page);
+    await clickContinue(page);
     await expect(page).toHaveURL(/\/journeys\/project\/budget/);
     await expect(page.getByRole("heading", { name: "Budget" })).toBeVisible();
   });
 
-  test("type=pro shows 'Equipe' step", async ({ page }) => {
+  test("type=pro shows 'Team' step", async ({ page }) => {
     await goto(page, "/journeys/project/informations");
     await fillProjectStep1(page, "pro");
-    await clickContinuer(page);
+    await clickContinue(page);
     await expect(page).toHaveURL(/\/journeys\/project\/equipe/);
-    await expect(page.getByRole("heading", { name: "Équipe" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Team" })).toBeVisible();
   });
 
-  test("type=pro — full flow includes Equipe step", async ({ page }) => {
+  test("type=pro — full flow includes Team step", async ({ page }) => {
     await goto(page, "/journeys/project/informations");
     await fillProjectStep1(page, "pro");
-    await clickContinuer(page);
+    await clickContinue(page);
 
-    // Step 2 — Equipe
-    await page.getByLabel("Taille de l'équipe").selectOption("small");
-    await page.getByLabel("Votre rôle dans l'équipe").fill("Product Manager");
-    await clickContinuer(page);
+    // Step 2 — Team
+    await page.getByLabel("Team size").selectOption("small");
+    await page.getByLabel("Your role in the team").fill("Product Manager");
+    await clickContinue(page);
 
     await expect(page).toHaveURL(/\/journeys\/project\/budget/);
   });
@@ -278,9 +278,9 @@ test.describe("Conditional navigation — Project", () => {
   test("type=personal — progress calculated on 3 visible steps (not 4)", async ({ page }) => {
     await goto(page, "/journeys/project/informations");
     await fillProjectStep1(page, "personal");
-    await clickContinuer(page);
+    await clickContinue(page);
     // On step 2/3 visible (Budget), progress = Math.round(2/4*100) = 50%
-    await expect(page.getByText("50% complété")).toBeVisible();
+    await expect(page.getByText("50% complete")).toBeVisible();
   });
 });
 
@@ -314,7 +314,7 @@ test.describe("Pause & Resume", () => {
     await goto(page, "/journeys");
     await journeyCard(page, "Bank Deposit").getByRole("link", { name: /Resume/ }).click();
     await expect(page).toHaveURL(/\/journeys\/deposit\/versement/);
-    await expect(page.getByRole("heading", { name: "Détails du versement" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Deposit details" })).toBeVisible();
   });
 
   test("shows progress bar on 'In progress' card", async ({ page }) => {
@@ -369,6 +369,6 @@ test.describe("Deep-link redirect", () => {
     // We're on step 2, reload it directly
     await goto(page, "/journeys/deposit/versement");
     await expect(page).toHaveURL(/\/journeys\/deposit\/versement/);
-    await expect(page.getByRole("heading", { name: "Détails du versement" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Deposit details" })).toBeVisible();
   });
 });

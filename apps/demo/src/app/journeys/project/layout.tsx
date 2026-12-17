@@ -12,11 +12,11 @@ export default function ProjectLayout({ children }: { children: React.ReactNode 
     <WaypointRunner
       schema={projectSchema}
       onComplete={(data) => {
-        console.log("✅ Projet créé !", data);
+        console.log("✅ Project created!", data);
         router.push("/journeys?completed=project");
       }}
       onStepComplete={(stepId, data) => {
-        console.log(`📌 Étape "${stepId}" sauvegardée`, data);
+        console.log(`📌 Step "${stepId}" saved`, data);
       }}
     >
       {children}
