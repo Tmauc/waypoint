@@ -9,6 +9,58 @@ async function gotoBuilder(page: Page) {
   await expect(page.getByText("Steps (0)")).toBeVisible();
 }
 
+const EXAMPLES = [
+  "User Onboarding",
+  "SaaS Product Onboarding",
+  "Insurance Quote",
+  "Loan Application",
+  "Investment Risk Profile",
+  "E-commerce Checkout",
+  "Product Return",
+  "Patient Intake Form",
+  "Employee Onboarding",
+  "Time-off Request",
+  "Contract Signing",
+];
+
+/** The example select (one per category) that offers the given example */
+function exampleSelect(page: Page, name: string) {
+  return page
+    .getByRole("combobox")
+    .filter({ has: page.getByRole("option", { name, exact: true }) });
+}
+
+/** Load an example schema from the examples bar */
+async function loadExample(page: Page, name: string) {
+  await exampleSelect(page, name).selectOption({ label: name });
+  await expect(page.getByPlaceholder("Journey name")).toHaveValue(name);
+}
+
+/** Run an action that opens a browser dialog, answer it and return its message */
+async function answerDialog(
+  page: Page,
+  answer: "accept" | "dismiss",
+  action: () => Promise<void>
+): Promise<string> {
+  const answered = page.waitForEvent("dialog").then(async (dialog) => {
+    await dialog[answer]();
+    return dialog.message();
+  });
+  const [message] = await Promise.all([answered, action()]);
+  return message;
+}
+
+async function importFile(page: Page, name: string, content: string) {
+  const fileChooserPromise = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "Import" }).click();
+  const fileChooser = await fileChooserPromise;
+  await fileChooser.setFiles({
+    name,
+    mimeType: "application/json",
+    buffer: Buffer.from(content),
+  });
+}
+
 /** Click a step card in the StepList by its exact title */
 async function clickStep(page: Page, title: string) {
   // Step cards are clickable divs in the list column.
@@ -41,12 +93,13 @@ test.describe("Initial state", () => {
     await expect(page.getByRole("main").getByText("◈ waypoint")).toBeVisible();
   });
 
-  test("examples bar is visible with 4 examples", async ({ page }) => {
+  test("examples bar is visible with every example", async ({ page }) => {
     await gotoBuilder(page);
-    await expect(page.getByText("User Onboarding")).toBeVisible();
-    await expect(page.getByText("Insurance Quote")).toBeVisible();
-    await expect(page.getByText("Loan Application")).toBeVisible();
-    await expect(page.getByText("E-commerce Checkout")).toBeVisible();
+    for (const name of EXAMPLES) {
+      await expect(exampleSelect(page, name)).toBeVisible();
+    }
+    // Category placeholders are disabled options
+    await expect(page.getByRole("option", { disabled: false })).toHaveText(EXAMPLES);
   });
 });
 
@@ -57,31 +110,31 @@ test.describe("Initial state", () => {
 test.describe("Load example schema", () => {
   test("loads User Onboarding example", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await expect(page.getByText("Steps (4)")).toBeVisible();
-    await expect(page.getByText("Account").first()).toBeVisible();
-    await expect(page.getByText("Profile").first()).toBeVisible();
-    await expect(page.getByText("Preferences").first()).toBeVisible();
+    await expect(page.getByText("Account", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("Profile", { exact: true }).first()).toBeVisible();
+    await expect(page.getByText("Preferences", { exact: true }).first()).toBeVisible();
   });
 
   test("shows conditional badge on step with visibleWhen", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await expect(page.getByText("conditional").first()).toBeVisible();
   });
 
   test("loads Insurance Quote example with external variable", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /Insurance Quote/ }).click();
+    await loadExample(page, "Insurance Quote");
     await expect(page.getByText("Steps (4)")).toBeVisible();
     await expect(page.getByText("$ext.customerId")).toBeVisible();
   });
 
   test("switching examples resets the schema", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await expect(page.getByText("Steps (4)")).toBeVisible();
-    await page.getByRole("button", { name: /E-commerce Checkout/ }).click();
+    await loadExample(page, "E-commerce Checkout");
     await expect(page.getByText("Steps (4)")).toBeVisible();
     await expect(page.getByText("Shipping address").first()).toBeVisible();
     await expect(page.getByText("Account")).toHaveCount(0);
@@ -101,7 +154,7 @@ test.describe("Step management", () => {
 
   test("selects a step and shows its config", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await clickStep(page, "Account");
     await expect(page.getByText("Step Config")).toBeVisible();
     await expect(page.getByText("id: account")).toBeVisible();
@@ -119,7 +172,7 @@ test.describe("Step management", () => {
 
   test("removes a step", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await expect(page.getByText("Steps (4)")).toBeVisible();
     await page.getByTitle("Remove step").first().click();
     await expect(page.getByText("Steps (3)")).toBeVisible();
@@ -139,7 +192,7 @@ test.describe("Step management", () => {
 test.describe("Field management", () => {
   test("shows fields when a step is selected", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await clickStep(page, "Account");
     await expect(page.getByText("2 fields").first()).toBeVisible();
     await expect(page.getByText("Email address").first()).toBeVisible();
@@ -148,7 +201,7 @@ test.describe("Field management", () => {
 
   test("adds a new field to a step", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await clickStep(page, "Account");
     await expect(page.getByText("2 fields").first()).toBeVisible();
     await page.getByRole("button", { name: "+ Add field" }).click();
@@ -157,7 +210,7 @@ test.describe("Field management", () => {
 
   test("selects a field and shows the field editor", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await clickStep(page, "Account");
     await clickField(page, "Email address");
     await expect(page.getByText("Field Editor")).toBeVisible();
@@ -165,14 +218,14 @@ test.describe("Field management", () => {
 
   test("shows required badge on fields with required validation", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await clickStep(page, "Account");
     await expect(page.getByText("required").first()).toBeVisible();
   });
 
   test("removes a field", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await clickStep(page, "Account");
     await expect(page.getByText("2 fields").first()).toBeVisible();
     await page.getByTitle("Remove field").first().click();
@@ -187,20 +240,20 @@ test.describe("Field management", () => {
 test.describe("Step dependency enforcement", () => {
   test("shows 'needs' badge on dependent step", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await expect(page.getByText("needs:")).toBeVisible();
   });
 
   test("blocked ↑ button has cant-move title on dependent step", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     // Company (index 2) depends on Profile — its ↑ button that would move it before Profile is blocked
     await expect(page.getByTitle(/Can't move up/).first()).toBeVisible();
   });
 
   test("no error banner on load", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /Loan Application/ }).click();
+    await loadExample(page, "Loan Application");
     await expect(page.getByText("⚠")).toHaveCount(0);
   });
 });
@@ -212,7 +265,7 @@ test.describe("Step dependency enforcement", () => {
 test.describe("Conditions", () => {
   test("shows condition summary on a conditional step", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await clickStep(page, "Company");
     await expect(page.getByText("Step Config")).toBeVisible();
     await expect(page.getByText(/1 rule.*AND/i)).toBeVisible();
@@ -220,7 +273,7 @@ test.describe("Conditions", () => {
 
   test("opens condition modal when clicking Edit", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await clickStep(page, "Company");
     await page.getByRole("button", { name: "Edit" }).first().click();
     await expect(page.getByText(/Condition — "Company"/)).toBeVisible();
@@ -229,7 +282,7 @@ test.describe("Conditions", () => {
 
   test("closes condition modal with Done button", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await clickStep(page, "Company");
     await page.getByRole("button", { name: "Edit" }).first().click();
     await expect(page.getByText(/Condition — "Company"/)).toBeVisible();
@@ -239,7 +292,7 @@ test.describe("Conditions", () => {
 
   test("closes condition modal with Escape key", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await clickStep(page, "Company");
     await page.getByRole("button", { name: "Edit" }).first().click();
     await expect(page.getByText(/Condition — "Company"/)).toBeVisible();
@@ -261,7 +314,7 @@ test.describe("Conditions", () => {
 
   test("clears a condition from a step", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await clickStep(page, "Company");
     await expect(page.getByText(/1 rule.*AND/i)).toBeVisible();
     await page.getByRole("button", { name: "Clear" }).click();
@@ -276,7 +329,7 @@ test.describe("Conditions", () => {
 test.describe("External variables panel", () => {
   test("shows declared variables from loaded example", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /Insurance Quote/ }).click();
+    await loadExample(page, "Insurance Quote");
     await expect(page.getByText("$ext.customerId")).toBeVisible();
     await expect(page.getByText("string").first()).toBeVisible();
     await expect(page.getByText("blocking")).toBeVisible();
@@ -301,7 +354,7 @@ test.describe("External variables panel", () => {
 
   test("validates duplicate variable id", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /Insurance Quote/ }).click();
+    await loadExample(page, "Insurance Quote");
     await page.getByTitle("Add external variable").click();
     await page.getByPlaceholder("e.g. userId").fill("customerId");
     await page.getByPlaceholder("Human-readable description").fill("Duplicate");
@@ -319,7 +372,7 @@ test.describe("External variables panel", () => {
 
   test("removes an external variable", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /Insurance Quote/ }).click();
+    await loadExample(page, "Insurance Quote");
     await expect(page.getByText("$ext.customerId")).toBeVisible();
     await page.getByTitle("Remove variable").click();
     await expect(page.getByText("$ext.customerId")).toHaveCount(0);
@@ -333,19 +386,19 @@ test.describe("External variables panel", () => {
 test.describe("Export / Import JSON", () => {
   test("export triggers a download with correct filename", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
 
     const [download] = await Promise.all([
       page.waitForEvent("download"),
       page.getByRole("button", { name: "Export JSON" }).click(),
     ]);
 
-    expect(download.suggestedFilename()).toBe("onboarding.waypoint.json");
+    expect(download.suggestedFilename()).toBe("user-onboarding.waypoint.json");
   });
 
   test("import round-trip: export → reset → import restores schema", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /E-commerce Checkout/ }).click();
+    await loadExample(page, "E-commerce Checkout");
     await expect(page.getByText("Steps (4)")).toBeVisible();
 
     // Export
@@ -365,19 +418,13 @@ test.describe("Export / Import JSON", () => {
     expect(schema.steps).toHaveLength(4);
 
     // Reset
-    page.on("dialog", (d) => d.accept());
-    await page.getByRole("button", { name: "Reset" }).click();
+    await answerDialog(page, "accept", () =>
+      page.getByRole("button", { name: "Reset" }).click()
+    );
     await expect(page.getByText("Steps (0)")).toBeVisible();
 
     // Re-import
-    const fileChooserPromise = page.waitForEvent("filechooser");
-    await page.getByRole("button", { name: "Import" }).click();
-    const fileChooser = await fileChooserPromise;
-    await fileChooser.setFiles({
-      name: "checkout.waypoint.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(json),
-    });
+    await importFile(page, "checkout.waypoint.json", json);
 
     await expect(page.getByText("Steps (4)")).toBeVisible();
     await expect(page.getByText("Shipping address").first()).toBeVisible();
@@ -385,37 +432,23 @@ test.describe("Export / Import JSON", () => {
 
   test("import rejects malformed JSON", async ({ page }) => {
     await gotoBuilder(page);
-    page.on("dialog", async (d) => {
-      expect(d.message()).toContain("Invalid");
-      await d.accept();
-    });
-
-    const fileChooserPromise = page.waitForEvent("filechooser");
-    await page.getByRole("button", { name: "Import" }).click();
-    const fileChooser = await fileChooserPromise;
-    await fileChooser.setFiles({
-      name: "bad.json",
-      mimeType: "application/json",
-      buffer: Buffer.from("{ not valid json }"),
-    });
+    const message = await answerDialog(page, "accept", () =>
+      importFile(page, "bad.json", "{ not valid json }")
+    );
+    expect(message).toContain("Invalid");
   });
 
   test("import rejects schema with unsupported version", async ({ page }) => {
     await gotoBuilder(page);
-    page.on("dialog", async (d) => {
-      expect(d.message()).toContain("Invalid schema");
-      expect(d.message()).toContain("version");
-      await d.accept();
-    });
-
-    const fileChooserPromise = page.waitForEvent("filechooser");
-    await page.getByRole("button", { name: "Import" }).click();
-    const fileChooser = await fileChooserPromise;
-    await fileChooser.setFiles({
-      name: "bad-version.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify({ version: "99", id: "x", name: "X", steps: [] })),
-    });
+    const message = await answerDialog(page, "accept", () =>
+      importFile(
+        page,
+        "bad-version.json",
+        JSON.stringify({ version: "99", id: "x", name: "X", steps: [] })
+      )
+    );
+    expect(message).toContain("Invalid schema");
+    expect(message).toContain("version");
   });
 });
 
@@ -426,7 +459,7 @@ test.describe("Export / Import JSON", () => {
 test.describe("Toolbar", () => {
   test("edits the journey name inline", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     const nameInput = page.getByPlaceholder("Journey name");
     await nameInput.clear();
     await nameInput.fill("My Journey");
@@ -437,29 +470,30 @@ test.describe("Toolbar", () => {
 
   test("Save button triggers onSave callback", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
-    page.on("dialog", async (d) => {
-      expect(d.message()).toContain("console");
-      await d.accept();
-    });
-    await page.getByRole("button", { name: "Save" }).click();
+    await loadExample(page, "User Onboarding");
+    const message = await answerDialog(page, "accept", () =>
+      page.getByRole("button", { name: "Save" }).click()
+    );
+    expect(message).toContain("console");
   });
 
   test("Reset button clears the schema after confirmation", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await expect(page.getByText("Steps (4)")).toBeVisible();
-    page.on("dialog", (d) => d.accept());
-    await page.getByRole("button", { name: "Reset" }).click();
+    await answerDialog(page, "accept", () =>
+      page.getByRole("button", { name: "Reset" }).click()
+    );
     await expect(page.getByText("Steps (0)")).toBeVisible();
   });
 
   test("Reset button does nothing if cancelled", async ({ page }) => {
     await gotoBuilder(page);
-    await page.getByRole("button", { name: /User Onboarding/ }).click();
+    await loadExample(page, "User Onboarding");
     await expect(page.getByText("Steps (4)")).toBeVisible();
-    page.on("dialog", (d) => d.dismiss());
-    await page.getByRole("button", { name: "Reset" }).click();
+    await answerDialog(page, "dismiss", () =>
+      page.getByRole("button", { name: "Reset" }).click()
+    );
     await expect(page.getByText("Steps (4)")).toBeVisible();
   });
 });
