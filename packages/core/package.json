@@ -32,14 +32,14 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "zod": "^4.6.6",
+    "zod": "^4.6.7",
     "zustand": "^4.5.2"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "4.1.12",
     "tsup": "^8.1.0",
     "typescript": "^5.4.5",
-    "vite": "^6.4.6",
+    "vite": "^8.4.4",
     "vitest": "4.1.12"
   },
   "peerDependencies": {
