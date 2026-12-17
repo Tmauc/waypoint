@@ -19,15 +19,17 @@
     "typescript": "^5.4.5"
   },
   "engines": {
-    "node": ">=18",
-    "pnpm": ">=9"
+    "node": "26.x",
+    "pnpm": ">=12"
   },
-  "packageManager": "pnpm@9.1.4",
-  "pnpm": {
-    "overrides": {
-      "cross-spawn": "7.1.2"
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.22.0",
+      "onFail": "download"
     }
   },
+  "packageManager": "pnpm@12.22.0",
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
     "react-hook-form": "^7.53.2",

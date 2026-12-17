@@ -1,3 +1,22 @@
 packages:
   - "packages/*"
   - "apps/*"
+
+autoInstallPeers: true
+
+overrides:
+  cross-spawn: 7.1.2
+
+# Install policy: nothing younger than 7 days, no unlisted install script.
+minimumReleaseAge: 10080 # 7 days, in minutes
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 43200 # 30 days: only recent versions are checked
+blockExoticSubdeps: true
+strictDepBuilds: true
+dangerouslyAllowAllBuilds: false
+allowBuilds: # true = install script allowed; none is needed to build, test or deploy
+  esbuild: false # only swaps the JS launcher for the native binary; works without
+  fsevents: false # ships a prebuilt binary (macOS only)
+  workerd: false # same launcher optimisation as esbuild
