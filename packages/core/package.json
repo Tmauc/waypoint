@@ -33,14 +33,14 @@
   },
   "dependencies": {
     "zod": "^4.6.7",
-    "zustand": "^4.5.2"
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "4.1.12",
-    "tsup": "^8.1.0",
-    "typescript": "^5.4.5",
-    "vite": "^6.4.6",
-    "vitest": "4.1.12"
+    "@vitest/coverage-v8": "5.1.2",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "5.1.2"
   },
   "peerDependencies": {
     "zustand": ">=4"
