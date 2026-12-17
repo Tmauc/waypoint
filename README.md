@@ -9,7 +9,7 @@
 [![npm version](https://img.shields.io/npm/v/@waypointjs/next?color=22c55e&label=%40waypoint%2Fnext&style=flat-square)](https://www.npmjs.com/package/@waypointjs/next)
 [![npm version](https://img.shields.io/npm/v/@waypointjs/builder?color=f59e0b&label=%40waypoint%2Fbuilder&style=flat-square)](https://www.npmjs.com/package/@waypointjs/builder)
 [![License: MIT](https://img.shields.io/badge/license-MIT-white?style=flat-square)](./LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 <br/>
 
