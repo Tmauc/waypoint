@@ -170,6 +170,7 @@ describe("resolveTree — field dependencies", () => {
 
   it("marks dependenciesMet false when dep value is missing", () => {
     const result = resolveTree(baseSchema, { personal: { name: "Alice" } }, emptyVars);
+    expect(result.steps.some((step) => step.definition.id === "education")).toBe(false);
     // education is hidden (age missing), but let's test with a schema where education is always visible
     const schema: WaypointSchema = {
       ...baseSchema,
