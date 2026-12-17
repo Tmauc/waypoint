@@ -220,7 +220,7 @@ importers:
         version: link:../../packages/react
       next:
         specifier: ^15.5.29
-        version: 15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react:
         specifier: ^18.3.1
         version: 18.3.1
@@ -235,8 +235,8 @@ importers:
         specifier: ^1.65.2
         version: 1.65.2
       '@types/node':
-        specifier: ^20.14.0
-        version: 20.19.33
+        specifier: 26.6.11
+        version: 26.6.11
       '@types/react':
         specifier: ^18.3.3
         version: 18.3.28
@@ -257,7 +257,7 @@ importers:
         version: 5.9.3
       wrangler:
         specifier: ^4.172.1
-        version: 4.172.1(@types/node@20.19.33)(vitest@4.1.12)
+        version: 4.172.1(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(vite@6.4.6(@types/node@26.6.11)(jiti@1.21.7))(vitest@4.1.12)
 
   apps/docs:
     dependencies:
@@ -269,13 +269,13 @@ importers:
         version: 8.18.0(@types/react@18.3.28)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(three@0.187.0)
       next:
         specifier: ^15.5.29
-        version: 15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       nextra:
         specifier: ^2.13.4
-        version: 2.13.4(next@15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@10.2.2)
+        version: 2.13.4(next@15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@10.2.2)
       nextra-theme-docs:
         specifier: ^2.13.4
-        version: 2.13.4(next@15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(nextra@2.13.4(next@15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@10.2.2))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 2.13.4(next@15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(nextra@2.13.4(next@15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@10.2.2))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react:
         specifier: ^18.3.1
         version: 18.3.1
@@ -287,8 +287,8 @@ importers:
         version: 0.187.0
     devDependencies:
       '@types/node':
-        specifier: ^20.14.0
-        version: 20.19.33
+        specifier: 26.6.11
+        version: 26.6.11
       '@types/react':
         specifier: ^18.3.3
         version: 18.3.28
@@ -309,7 +309,7 @@ importers:
         version: 5.9.3
       wrangler:
         specifier: ^4.172.1
-        version: 4.172.1(@types/node@20.19.33)(vitest@4.1.12)
+        version: 4.172.1(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(vite@6.4.6(@types/node@26.6.11)(jiti@1.21.7))(vitest@4.1.12)
 
   packages/builder:
     dependencies:
@@ -1953,6 +1953,9 @@ packages:
 
   '@types/node@20.19.33':
     resolution: {integrity: sha512-Rs1bVAIdBs5gbTIKza/tgpMuG1k3U/UMJLWecIMxNdJFDMzcM5LOiLVRYh3PilWEYDIeUDv7bpiHPLPsbydGcw==}
+
+  '@types/node@26.6.11':
+    resolution: {integrity: sha512-uUyQ2XLEz+EXh34lmS3GhKrkqn/8FU7KUiKRpk347At2bmnMVWss45yz8b4FG/tUtmV1tV/+TVkITItPROyeeQ==}
 
   '@types/offscreencanvas@2019.7.3':
     resolution: {integrity: sha512-ieXiYmgSRXUDeOntE1InxjWyvEelZGP63M+cGuquuRLuIKKT1osnkXjxev9B7d1nXSug5vpunx+gNlbVxMlC9A==}
@@ -4117,6 +4120,9 @@ packages:
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
 
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
+
   undici@7.22.0:
     resolution: {integrity: sha512-RqslV2Us5BrllB+JeiZnK4peryVTndy9Dnqq62S3yYRRTj0tFQCwEniUy2167skdGOy3vqRzEvl1Dm4sV2ReDg==}
     engines: {node: '>=20.18.1'}
@@ -4679,14 +4685,18 @@ snapshots:
 
   '@cloudflare/workers-types@5.20261207.1': {}
 
-  '@cloudflare/workers-utils@0.63.0(vitest@4.1.12)':
+  '@cloudflare/workers-utils@0.63.0(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(vite@6.4.6(@types/node@26.6.11)(jiti@1.21.7))(vitest@4.1.12)':
     dependencies:
       '@cspotcode/source-map-support': 0.8.1
       chalk: 5.3.0
       dotenv: 16.3.1
       undici: 7.30.2
     optionalDependencies:
-      vitest: 4.1.12(@types/node@20.19.33)(@vitest/coverage-v8@4.1.12)(jsdom@28.1.0(supports-color@10.2.2))(vite@6.4.6(@types/node@20.19.33)(jiti@1.21.7))
+      vitest: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@28.1.0(supports-color@10.2.2))(vite@6.4.6(@types/node@26.6.11)(jiti@1.21.7))
+    transitivePeerDependencies:
+      - '@types/node'
+      - '@vitest/coverage-v8'
+      - vite
 
   '@cspotcode/source-map-support@0.8.1':
     dependencies:
@@ -5576,7 +5586,7 @@ snapshots:
 
   '@types/node-fetch@2.6.13':
     dependencies:
-      '@types/node': 20.19.33
+      '@types/node': 26.6.11
       form-data: 4.0.6
 
   '@types/node@12.20.55': {}
@@ -5588,6 +5598,10 @@ snapshots:
   '@types/node@20.19.33':
     dependencies:
       undici-types: 6.21.0
+
+  '@types/node@26.6.11':
+    dependencies:
+      undici-types: 8.9.0
 
   '@types/offscreencanvas@2019.7.3': {}
 
@@ -5632,7 +5646,7 @@ snapshots:
 
   '@types/ws@8.5.10':
     dependencies:
-      '@types/node': 20.19.33
+      '@types/node': 26.6.11
 
   '@types/yargs-parser@21.0.3': {}
 
@@ -5648,6 +5662,41 @@ snapshots:
     dependencies:
       '@use-gesture/core': 10.3.1
       react: 18.3.1
+
+  '@vitest/coverage-v8@4.1.12(@types/node@20.19.33)(vite@6.4.6(@types/node@20.19.33)(jiti@1.21.7))(vitest@4.1.12)':
+    dependencies:
+      '@bcoe/v8-coverage': 1.0.2
+      '@vitest/utils': 4.1.12
+      ast-v8-to-istanbul: 1.0.8
+      istanbul-lib-coverage: 3.2.2
+      istanbul-lib-report: 3.0.1
+      istanbul-reports: 3.2.0
+      magicast: 0.5.5
+      obug: 2.2.1
+      std-env: 4.3.0
+      tinyrainbow: 3.2.1
+      vitest: 4.1.12(@types/node@20.19.33)(@vitest/coverage-v8@4.1.12)(jsdom@28.1.0(supports-color@10.2.2))(vite@6.4.6(@types/node@20.19.33)(jiti@1.21.7))
+    transitivePeerDependencies:
+      - '@types/node'
+      - vite
+
+  '@vitest/coverage-v8@4.1.12(@types/node@26.6.11)(vite@6.4.6(@types/node@26.6.11)(jiti@1.21.7))(vitest@4.1.12)':
+    dependencies:
+      '@bcoe/v8-coverage': 1.0.2
+      '@vitest/utils': 4.1.12
+      ast-v8-to-istanbul: 1.0.8
+      istanbul-lib-coverage: 3.2.2
+      istanbul-lib-report: 3.0.1
+      istanbul-reports: 3.2.0
+      magicast: 0.5.5
+      obug: 2.2.1
+      std-env: 4.3.0
+      tinyrainbow: 3.2.1
+      vitest: 4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@28.1.0(supports-color@10.2.2))(vite@6.4.6(@types/node@26.6.11)(jiti@1.21.7))
+    transitivePeerDependencies:
+      - '@types/node'
+      - vite
+    optional: true
 
   '@vitest/coverage-v8@4.1.12(vitest@4.1.12)':
     dependencies:
@@ -5679,6 +5728,15 @@ snapshots:
       magic-string: 0.30.21
     optionalDependencies:
       vite: 6.4.6(@types/node@20.19.33)(jiti@1.21.7)
+
+  '@vitest/mocker@4.1.12(vite@6.4.6(@types/node@26.6.11)(jiti@1.21.7))':
+    dependencies:
+      '@vitest/spy': 4.1.12
+      estree-walker: 3.0.3
+      magic-string: 0.30.21
+    optionalDependencies:
+      vite: 6.4.6(@types/node@26.6.11)(jiti@1.21.7)
+    optional: true
 
   '@vitest/pretty-format@4.1.12':
     dependencies:
@@ -7390,12 +7448,12 @@ snapshots:
     dependencies:
       mime-db: 1.52.0
 
-  miniflare@5.20261207.1(@types/node@20.19.33):
+  miniflare@5.20261207.1(@types/node@26.6.11):
     dependencies:
       '@cloudflare/workers-types': 5.20261207.1
       '@cspotcode/source-map-support': 0.8.1
       '@types/ws': 8.5.10
-      sharp: 0.35.5(@types/node@20.19.33)
+      sharp: 0.35.5(@types/node@26.6.11)
       undici: 7.30.2
       workerd: 1.20261207.1
       ws: 8.23.1
@@ -7436,15 +7494,15 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  next-seo@6.8.0(next@15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+  next-seo@6.8.0(next@15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
-      next: 15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      next: 15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
 
-  next-themes@0.2.1(next@15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+  next-themes@0.2.1(next@15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
-      next: 15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      next: 15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
 
@@ -7473,7 +7531,32 @@ snapshots:
       - '@types/node'
       - babel-plugin-macros
 
-  nextra-theme-docs@2.13.4(next@15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(nextra@2.13.4(next@15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@10.2.2))(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+  next@15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+    dependencies:
+      '@next/env': 15.5.29
+      '@swc/helpers': 0.5.15
+      caniuse-lite: 1.0.30001774
+      postcss: 8.4.31
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+      styled-jsx: 5.1.6(react@18.3.1)
+    optionalDependencies:
+      '@next/swc-darwin-arm64': 15.5.29
+      '@next/swc-darwin-x64': 15.5.29
+      '@next/swc-linux-arm64-gnu': 15.5.29
+      '@next/swc-linux-arm64-musl': 15.5.29
+      '@next/swc-linux-x64-gnu': 15.5.29
+      '@next/swc-linux-x64-musl': 15.5.29
+      '@next/swc-win32-arm64-msvc': 15.5.29
+      '@next/swc-win32-x64-msvc': 15.5.29
+      '@playwright/test': 1.65.2
+      sharp: 0.35.5(@types/node@26.6.11)
+    transitivePeerDependencies:
+      - '@babel/core'
+      - '@types/node'
+      - babel-plugin-macros
+
+  nextra-theme-docs@2.13.4(next@15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(nextra@2.13.4(next@15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@10.2.2))(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
       '@headlessui/react': 1.7.19(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@popperjs/core': 2.11.8
@@ -7484,16 +7567,16 @@ snapshots:
       git-url-parse: 13.1.1
       intersection-observer: 0.12.2
       match-sorter: 6.3.4
-      next: 15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      next-seo: 6.8.0(next@15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      next-themes: 0.2.1(next@15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      nextra: 2.13.4(next@15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@10.2.2)
+      next: 15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      next-seo: 6.8.0(next@15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      next-themes: 0.2.1(next@15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      nextra: 2.13.4(next@15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@10.2.2)
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       scroll-into-view-if-needed: 3.1.0
       zod: 3.25.76
 
-  nextra@2.13.4(next@15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@10.2.2):
+  nextra@2.13.4(next@15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@10.2.2):
     dependencies:
       '@headlessui/react': 1.7.19(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@mdx-js/mdx': 2.3.0(supports-color@10.2.2)
@@ -7507,7 +7590,7 @@ snapshots:
       gray-matter: 4.0.3
       katex: 0.16.33
       lodash.get: 4.4.2
-      next: 15.5.29(@playwright/test@1.65.2)(@types/node@20.19.33)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      next: 15.5.29(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       next-mdx-remote: 4.4.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(supports-color@10.2.2)
       p-limit: 3.1.0
       react: 18.3.1
@@ -7961,6 +8044,40 @@ snapshots:
       '@img/sharp-win32-ia32': 0.35.5
       '@img/sharp-win32-x64': 0.35.5
       '@types/node': 20.19.33
+    optional: true
+
+  sharp@0.35.5(@types/node@26.6.11):
+    dependencies:
+      '@img/colour': 1.1.0
+      detect-libc: 2.1.2
+      semver: 7.8.6
+    optionalDependencies:
+      '@img/sharp-darwin-arm64': 0.35.5
+      '@img/sharp-darwin-x64': 0.35.5
+      '@img/sharp-freebsd-wasm32': 0.35.5
+      '@img/sharp-libvips-darwin-arm64': 1.3.4
+      '@img/sharp-libvips-darwin-x64': 1.3.4
+      '@img/sharp-libvips-linux-arm': 1.3.4
+      '@img/sharp-libvips-linux-arm64': 1.3.4
+      '@img/sharp-libvips-linux-ppc64': 1.3.4
+      '@img/sharp-libvips-linux-riscv64': 1.3.4
+      '@img/sharp-libvips-linux-s390x': 1.3.4
+      '@img/sharp-libvips-linux-x64': 1.3.4
+      '@img/sharp-libvips-linuxmusl-arm64': 1.3.4
+      '@img/sharp-libvips-linuxmusl-x64': 1.3.4
+      '@img/sharp-linux-arm': 0.35.5
+      '@img/sharp-linux-arm64': 0.35.5
+      '@img/sharp-linux-ppc64': 0.35.5
+      '@img/sharp-linux-riscv64': 0.35.5
+      '@img/sharp-linux-s390x': 0.35.5
+      '@img/sharp-linux-x64': 0.35.5
+      '@img/sharp-linuxmusl-arm64': 0.35.5
+      '@img/sharp-linuxmusl-x64': 0.35.5
+      '@img/sharp-webcontainers-wasm32': 0.35.5
+      '@img/sharp-win32-arm64': 0.35.5
+      '@img/sharp-win32-ia32': 0.35.5
+      '@img/sharp-win32-x64': 0.35.5
+      '@types/node': 26.6.11
 
   shebang-command@2.0.0:
     dependencies:
@@ -8242,6 +8359,8 @@ snapshots:
 
   undici-types@6.21.0: {}
 
+  undici-types@8.9.0: {}
+
   undici@7.22.0: {}
 
   undici@7.30.2: {}
@@ -8415,6 +8534,20 @@ snapshots:
       fsevents: 2.3.3
       jiti: 1.21.7
 
+  vite@6.4.6(@types/node@26.6.11)(jiti@1.21.7):
+    dependencies:
+      esbuild: 0.25.12
+      fdir: 6.5.0(picomatch@4.0.3)
+      picomatch: 4.0.3
+      postcss: 8.5.34
+      rollup: 4.59.0
+      tinyglobby: 0.2.15
+    optionalDependencies:
+      '@types/node': 26.6.11
+      fsevents: 2.3.3
+      jiti: 1.21.7
+    optional: true
+
   vitest@4.1.12(@types/node@20.19.33)(@vitest/coverage-v8@4.1.12)(jsdom@28.1.0(supports-color@10.2.2))(vite@6.4.6(@types/node@20.19.33)(jiti@1.21.7)):
     dependencies:
       '@vitest/expect': 4.1.12
@@ -8439,10 +8572,40 @@ snapshots:
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 20.19.33
-      '@vitest/coverage-v8': 4.1.12(vitest@4.1.12)
+      '@vitest/coverage-v8': 4.1.12(@types/node@20.19.33)(vite@6.4.6(@types/node@20.19.33)(jiti@1.21.7))(vitest@4.1.12)
       jsdom: 28.1.0(supports-color@10.2.2)
     transitivePeerDependencies:
       - msw
+
+  vitest@4.1.12(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(jsdom@28.1.0(supports-color@10.2.2))(vite@6.4.6(@types/node@26.6.11)(jiti@1.21.7)):
+    dependencies:
+      '@vitest/expect': 4.1.12
+      '@vitest/mocker': 4.1.12(vite@6.4.6(@types/node@26.6.11)(jiti@1.21.7))
+      '@vitest/pretty-format': 4.1.12
+      '@vitest/runner': 4.1.12
+      '@vitest/snapshot': 4.1.12
+      '@vitest/spy': 4.1.12
+      '@vitest/utils': 4.1.12
+      es-module-lexer: 2.3.2
+      expect-type: 1.4.0
+      magic-string: 0.30.21
+      obug: 2.2.1
+      pathe: 2.0.3
+      picomatch: 4.0.3
+      std-env: 4.3.0
+      tinybench: 2.9.0
+      tinyexec: 1.5.1
+      tinyglobby: 0.2.15
+      tinyrainbow: 3.2.1
+      vite: 6.4.6(@types/node@26.6.11)(jiti@1.21.7)
+      why-is-node-running: 2.3.0
+    optionalDependencies:
+      '@types/node': 26.6.11
+      '@vitest/coverage-v8': 4.1.12(@types/node@26.6.11)(vite@6.4.6(@types/node@26.6.11)(jiti@1.21.7))(vitest@4.1.12)
+      jsdom: 28.1.0(supports-color@10.2.2)
+    transitivePeerDependencies:
+      - msw
+    optional: true
 
   vscode-oniguruma@1.7.0: {}
 
@@ -8498,18 +8661,18 @@ snapshots:
       '@cloudflare/workerd-linux-arm64': 1.20261207.1
       '@cloudflare/workerd-windows-64': 1.20261207.1
 
-  wrangler@4.172.1(@types/node@20.19.33)(vitest@4.1.12):
+  wrangler@4.172.1(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(vite@6.4.6(@types/node@26.6.11)(jiti@1.21.7))(vitest@4.1.12):
     dependencies:
       '@cloudflare/kv-asset-handler': 0.5.1
       '@cloudflare/unenv-preset': 2.16.2(unenv@2.0.0-rc.24)(workerd@1.20261207.1)
       '@cloudflare/workers-types': 5.20261207.1
-      '@cloudflare/workers-utils': 0.63.0(vitest@4.1.12)
+      '@cloudflare/workers-utils': 0.63.0(@types/node@26.6.11)(@vitest/coverage-v8@4.1.12)(vite@6.4.6(@types/node@26.6.11)(jiti@1.21.7))(vitest@4.1.12)
       '@cspotcode/source-map-support': 0.8.1
       '@types/yargs': 17.0.24
       cloudflare: 5.2.0
       devtools-protocol: 0.0.1182435
       esbuild: 0.28.2
-      miniflare: 5.20261207.1(@types/node@20.19.33)
+      miniflare: 5.20261207.1(@types/node@26.6.11)
       path-to-regexp: 6.3.0
       undici: 7.30.2
       unenv: 2.0.0-rc.24
@@ -8518,10 +8681,12 @@ snapshots:
       fsevents: 2.3.3
     transitivePeerDependencies:
       - '@types/node'
+      - '@vitest/coverage-v8'
       - bufferutil
       - encoding
       - kerberos
       - utf-8-validate
+      - vite
       - vitest
 
   ws@8.23.1: {}
