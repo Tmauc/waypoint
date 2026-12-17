@@ -271,6 +271,8 @@ The skill lives at [`.claude/skills/waypoint/`](./.claude/skills/waypoint/) in t
 
 ## Development
 
+Requires Node 26 (see `.nvmrc`) and pnpm 12.22.0, pinned in `package.json`. Node 26 no longer ships Corepack, so install pnpm with `npm install -g pnpm@12.22.0`. `npm install` is refused in this repo.
+
 ```bash
 git clone https://github.com/tmauc/waypoint.git
 cd waypoint
@@ -288,6 +290,8 @@ pnpm dev --filter=demo
 # Start docs site (localhost:3002)
 pnpm dev --filter=docs
 ```
+
+Install rules live in `pnpm-workspace.yaml`: versions must be at least 7 days old, and dependency install scripts are blocked unless `allowBuilds` sets them to `true`. For an urgent security fix, add `package@version` under `minimumReleaseAgeExclude` in the PR that bumps it, with a comment giving the removal date.
 
 ---
 
