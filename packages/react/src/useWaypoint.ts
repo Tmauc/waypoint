@@ -55,17 +55,12 @@ export interface WaypointState {
  * const { currentStep, progress, setFieldValue } = useWaypoint(store);
  */
 export function useWaypoint(store: StoreApi<WaypointRuntimeStore>, externalEnums?: ExternalEnum[]): WaypointState {
-  const { schema, data, externalVars, currentStepId, skippedSteps, isSubmitting } = useStore(
-    store,
-    (s: WaypointRuntimeStore) => ({
-      schema: s.schema,
-      data: s.data,
-      externalVars: s.externalVars,
-      currentStepId: s.currentStepId,
-      skippedSteps: s.skippedSteps,
-      isSubmitting: s.isSubmitting,
-    })
-  );
+  const schema = useStore(store, (s: WaypointRuntimeStore) => s.schema);
+  const data = useStore(store, (s: WaypointRuntimeStore) => s.data);
+  const externalVars = useStore(store, (s: WaypointRuntimeStore) => s.externalVars);
+  const currentStepId = useStore(store, (s: WaypointRuntimeStore) => s.currentStepId);
+  const skippedSteps = useStore(store, (s: WaypointRuntimeStore) => s.skippedSteps);
+  const isSubmitting = useStore(store, (s: WaypointRuntimeStore) => s.isSubmitting);
 
   const tree = useMemo(
     () =>

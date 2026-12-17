@@ -71,16 +71,11 @@ export function useWaypointStep(): WaypointStepReturn {
   const pathname = usePathname();
 
   // Subscribe to store state
-  const { data, externalVars, currentStepId, skippedSteps, isSubmitting } = useStore(
-    store,
-    (s: WaypointRuntimeStore) => ({
-      data: s.data,
-      externalVars: s.externalVars,
-      currentStepId: s.currentStepId,
-      skippedSteps: s.skippedSteps,
-      isSubmitting: s.isSubmitting,
-    })
-  );
+  const data = useStore(store, (s: WaypointRuntimeStore) => s.data);
+  const externalVars = useStore(store, (s: WaypointRuntimeStore) => s.externalVars);
+  const currentStepId = useStore(store, (s: WaypointRuntimeStore) => s.currentStepId);
+  const skippedSteps = useStore(store, (s: WaypointRuntimeStore) => s.skippedSteps);
+  const isSubmitting = useStore(store, (s: WaypointRuntimeStore) => s.isSubmitting);
 
   // Resolve the full tree
   const tree = useMemo(

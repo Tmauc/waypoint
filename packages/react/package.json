@@ -31,7 +31,7 @@
   },
   "dependencies": {
     "@waypointjs/core": "workspace:*",
-    "zustand": "^4.5.2"
+    "zustand": "5.1.0"
   },
   "devDependencies": {
     "@types/node": "^20.19.33",

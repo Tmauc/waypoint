@@ -37,11 +37,9 @@ export function useWaypointStep(
   store: StoreApi<WaypointRuntimeStore>,
   stepId: string
 ): WaypointHeadlessStep {
-  const { schema, data, externalVars } = useStore(store, (s: WaypointRuntimeStore) => ({
-    schema: s.schema,
-    data: s.data,
-    externalVars: s.externalVars,
-  }));
+  const schema = useStore(store, (s: WaypointRuntimeStore) => s.schema);
+  const data = useStore(store, (s: WaypointRuntimeStore) => s.data);
+  const externalVars = useStore(store, (s: WaypointRuntimeStore) => s.externalVars);
 
   const tree = useMemo(
     () =>

@@ -38,7 +38,7 @@
     "@waypointjs/core": "workspace:*",
     "@waypointjs/devtools": "workspace:*",
     "@waypointjs/react": "workspace:*",
-    "zustand": "^4.5.2"
+    "zustand": "5.1.0"
   },
   "devDependencies": {
     "@types/node": "26.6.11",
