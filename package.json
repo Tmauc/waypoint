@@ -23,6 +23,11 @@
     "pnpm": ">=9"
   },
   "packageManager": "pnpm@9.1.4",
+  "pnpm": {
+    "overrides": {
+      "cross-spawn": "7.1.2"
+    }
+  },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
     "react-hook-form": "^7.53.2",
