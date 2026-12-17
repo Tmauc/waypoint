@@ -29,11 +29,11 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@hookform/resolvers": "7.0.13",
+    "@hookform/resolvers": "^7.0.13",
     "@waypointjs/core": "workspace:*",
     "@waypointjs/react": "workspace:*",
     "react-hook-form": "^7.93.0",
-    "zustand": "5.1.0"
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.3",
