@@ -32,7 +32,7 @@
     "@hookform/resolvers": "^5.9.2",
     "@waypointjs/core": "workspace:*",
     "@waypointjs/react": "workspace:*",
-    "react-hook-form": "^7.53.2",
+    "react-hook-form": "^7.93.0",
     "zustand": "^4.5.2"
   },
   "devDependencies": {
