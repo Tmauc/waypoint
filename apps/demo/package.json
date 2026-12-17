@@ -4,13 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev --port 3001",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start --port 3001",
-    "lint": "next lint",
+    "lint": "tsc --noEmit",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "preview": "wrangler dev",
-    "deploy": "next build && wrangler deploy"
+    "deploy": "next build --webpack && wrangler deploy"
   },
   "dependencies": {
     "@waypointjs/builder": "workspace:*",
@@ -18,7 +18,7 @@
     "@waypointjs/devtools": "workspace:*",
     "@waypointjs/next": "workspace:*",
     "@waypointjs/react": "workspace:*",
-    "next": "^15.5.29",
+    "next": "16.5.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "zustand": "5.1.0"
