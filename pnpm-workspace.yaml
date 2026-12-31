@@ -5,6 +5,7 @@ packages:
 autoInstallPeers: true
 
 overrides:
+  "miniflare>ws": 8.23.4 # miniflare pins a vulnerable ws
   cross-spawn: 7.1.2
 
 # Install policy: nothing younger than 7 days, no unlisted install script.
